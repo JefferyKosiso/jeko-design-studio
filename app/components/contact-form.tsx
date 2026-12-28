@@ -1,6 +1,6 @@
 "use client";
 
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 
 import ContactChevron from "../assets/icons/contact-chevron.svg";
 
@@ -20,26 +20,34 @@ type ContactFormProps = {
   includeNote?: boolean;
 };
 
-function openEmailDraft(event: FormEvent<HTMLFormElement>) {
-  event.preventDefault();
-  const fields = new FormData(event.currentTarget);
-  const body = [
-    `Name: ${fields.get("name") ?? ""}`,
-    `Company or organization: ${fields.get("company") ?? ""}`,
-    `Email: ${fields.get("email") ?? ""}`,
-    `Industry: ${fields.get("industry") ?? ""}`,
-    `Extra note: ${fields.get("note") ?? ""}`,
-  ].join("\n");
-  const subject = `JEKO project inquiry — ${fields.get("company") || fields.get("name") || "New project"}`;
-
-  window.location.href = `mailto:cd.jeko.co@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
+type FormStatus = "idle" | "sending" | "sent" | "failed";
 
 export default function ContactForm({
   variant = "dark",
   includeName = true,
   includeNote = true,
 }: ContactFormProps) {
+  const [status, setStatus] = useState<FormStatus>("idle");
+
+  async function sendInquiry(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === "sending") return;
+    const form = event.currentTarget;
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      if (!response.ok) throw new Error(`Status ${response.status}`);
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("failed");
+    }
+  }
+
   const isLight = variant === "light";
   const fieldClassName = `h-[84px] w-full border-b ${isLight ? "border-ink/60 text-ink placeholder:text-ink/65" : "border-paper/60 text-paper placeholder:text-paper/65"} bg-transparent px-4 font-body text-base tracking-[-0.04em] focus:border-mint focus:outline-none focus-visible:ring-2 focus-visible:ring-mint/70`;
   const selectOptionClassName = isLight
@@ -88,7 +96,9 @@ export default function ContactForm({
         name="company"
         type="text"
         autoComplete="organization"
-        placeholder={isLight ? "Business name:" : "Company or Organization name:"}
+        placeholder={
+          isLight ? "Business name:" : "Company or Organization name:"
+        }
         className={fieldClassName}
       />
     </div>
@@ -108,7 +118,11 @@ export default function ContactForm({
           Industry:
         </option>
         {industries.map((industry) => (
-          <option key={industry} value={industry} className={selectOptionClassName}>
+          <option
+            key={industry}
+            value={industry}
+            className={selectOptionClassName}
+          >
             {industry}
           </option>
         ))}
@@ -147,15 +161,42 @@ export default function ContactForm({
   return (
     <form
       aria-label="Contact JEKO Design Studio"
-      onSubmit={openEmailDraft}
+      onSubmit={sendInquiry}
       className="mx-auto flex w-full max-w-[672px] flex-col gap-1"
     >
       {fields}
+      <div aria-hidden="true" className="hidden">
+        <label htmlFor="contact-website">Leave this empty</label>
+        <input
+          id="contact-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+      <p role="status" className="mt-5 px-4 font-body text-base leading-[1.4]">
+        {status === "sent" &&
+          "Thank you. Your message is on its way, and we’ll reply by email."}
+        {status === "failed" && (
+          <>
+            Your message didn’t send. Please try again, or email us at{" "}
+            <a
+              href="mailto:cd.jeko.co@gmail.com"
+              className="text-mint underline underline-offset-4"
+            >
+              cd.jeko.co@gmail.com
+            </a>
+            .
+          </>
+        )}
+      </p>
       <button
         type="submit"
-        className="mt-5 min-h-12 self-end rounded-sm bg-mint px-5 font-action text-base text-paper transition-colors hover:bg-mint/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint active:scale-[0.98]"
+        disabled={status === "sending"}
+        className="mt-5 min-h-12 self-end rounded-sm bg-mint px-5 font-action text-base text-paper transition-colors hover:bg-mint/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint active:scale-[0.98] disabled:opacity-60"
       >
-        Submit
+        {status === "sending" ? "Sending..." : "Submit"}
       </button>
     </form>
   );
