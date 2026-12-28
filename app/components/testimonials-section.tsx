@@ -10,7 +10,6 @@ import {
 } from "react";
 
 import { testimonials } from "../data/landing-page";
-import { scrollRevealClassName } from "../lib/tailwind-classes";
 import ArrowRightDark from "../assets/icons/arrow-right-dark.svg";
 import { TypeHeading } from "./ui/type-heading";
 
@@ -177,9 +176,7 @@ export default function TestimonialsSection() {
       }}
       className="scroll-mt-[110px] bg-paper pb-[64px] pt-12 text-ink md:pb-[87px] md:pt-[60px] max-md:!animate-none"
     >
-      <div
-        className={`${scrollRevealClassName} mx-auto mb-10 grid max-w-[1200px] gap-5 px-5 md:mb-10 md:grid-cols-[1fr_1fr] md:items-center md:gap-8 xl:px-0 max-md:!animate-none max-md:mb-8 max-md:gap-3`}
-      >
+      <div className="mx-auto mb-10 grid max-w-[1200px] gap-5 px-5 md:mb-10 md:grid-cols-[1fr_1fr] md:items-center md:gap-8 xl:px-0 max-md:mb-8 max-md:gap-3">
         <TypeHeading
           as="h2"
           label="Our Clients Remarks"
@@ -205,7 +202,7 @@ export default function TestimonialsSection() {
         onPointerCancel={() => {
           swipeStartXRef.current = null;
         }}
-        className={`${scrollRevealClassName} mx-5 overflow-hidden rounded-2xl bg-ink text-paper touch-pan-y focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint max-md:mx-5 max-md:rounded-xl max-md:!animate-none`}
+        className="mx-5 overflow-hidden rounded-2xl bg-ink text-paper touch-pan-y focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint max-md:mx-5 max-md:rounded-xl"
       >
         <div
           className="flex transition-transform duration-700 ease-in-out motion-reduce:transition-none"

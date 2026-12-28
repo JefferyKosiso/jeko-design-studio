@@ -10,6 +10,7 @@ import {
   projects,
   type ProjectCategory,
 } from "../data/landing-page";
+import { Reveal } from "./ui/reveal";
 import { TypeHeading } from "./ui/type-heading";
 
 const mobileStepDurationMs = 3500;
@@ -277,59 +278,58 @@ export default function SelectedWorkSection() {
             {visibleGridProjects.length > 0 ? (
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 lg:gap-10">
                 {visibleGridProjects.map((project, index) => (
-                  <article
-                    key={project.title}
-                    className="group relative aspect-[1.48/1] w-full overflow-hidden rounded-2xl bg-ink shadow-sm transition-all duration-300 hover:shadow-xl"
-                  >
-                    {/* Clean Background Image */}
-                    <Image
-                      src={project.image}
-                      alt={project.imageAlt}
-                      fill
-                      sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1240px) 50vw, 600px"
-                      priority={index < 2}
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    />
+                  <Reveal key={project.title} delay={(index % 2) * 110}>
+                    <article className="group relative aspect-[1.48/1] w-full overflow-hidden rounded-2xl bg-ink shadow-sm transition-all duration-300 hover:shadow-xl">
+                      {/* Clean Background Image */}
+                      <Image
+                        src={project.image}
+                        alt={project.imageAlt}
+                        fill
+                        sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1240px) 50vw, 600px"
+                        priority={index < 2}
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      />
 
-                    {/*
+                      {/*
                       Dark Teal Overlay Card — ALWAYS there, not animated from down.
                       Matches Figma Image 4.
                     */}
-                    <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-xl bg-deep-teal p-4 text-paper sm:inset-x-4 sm:bottom-4 sm:p-5 md:inset-x-5 md:bottom-5 md:p-6">
-                      <div className="min-w-0 flex-1">
-                        <h3 className="font-display text-xl font-semibold leading-tight tracking-[-0.04em] text-paper sm:text-2xl md:text-[28px]">
-                          {project.title}
-                        </h3>
-                        <p className="mt-1 line-clamp-2 font-body text-xs leading-snug tracking-[-0.02em] text-paper/85 sm:text-sm md:text-base">
-                          {project.summary}
-                        </p>
+                      <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-xl bg-deep-teal p-4 text-paper sm:inset-x-4 sm:bottom-4 sm:p-5 md:inset-x-5 md:bottom-5 md:p-6">
+                        <div className="min-w-0 flex-1">
+                          <h3 className="font-display text-xl font-semibold leading-tight tracking-[-0.04em] text-paper sm:text-2xl md:text-[28px]">
+                            {project.title}
+                          </h3>
+                          <p className="mt-1 line-clamp-2 font-body text-xs leading-snug tracking-[-0.02em] text-paper/85 sm:text-sm md:text-base">
+                            {project.summary}
+                          </p>
+                        </div>
+
+                        <a
+                          href={`mailto:cd.jeko.co@gmail.com?subject=${encodeURIComponent(
+                            `Request ${project.title} case study`,
+                          )}`}
+                          className="group/link inline-flex shrink-0 items-center gap-1.5 font-action text-xs underline underline-offset-4 text-paper transition-colors hover:text-mint sm:gap-2 sm:text-sm md:text-base"
+                        >
+                          <span className="whitespace-nowrap">
+                            See Case study
+                          </span>
+                          <ArrowRightLight
+                            aria-hidden="true"
+                            className="size-4 shrink-0 transition-transform duration-300 group-hover/link:translate-x-1 sm:size-5"
+                          />
+                        </a>
                       </div>
 
+                      {/* Accessible Full-Card Link */}
                       <a
                         href={`mailto:cd.jeko.co@gmail.com?subject=${encodeURIComponent(
                           `Request ${project.title} case study`,
                         )}`}
-                        className="group/link inline-flex shrink-0 items-center gap-1.5 font-action text-xs underline underline-offset-4 text-paper transition-colors hover:text-mint sm:gap-2 sm:text-sm md:text-base"
-                      >
-                        <span className="whitespace-nowrap">
-                          See Case study
-                        </span>
-                        <ArrowRightLight
-                          aria-hidden="true"
-                          className="size-4 shrink-0 transition-transform duration-300 group-hover/link:translate-x-1 sm:size-5"
-                        />
-                      </a>
-                    </div>
-
-                    {/* Accessible Full-Card Link */}
-                    <a
-                      href={`mailto:cd.jeko.co@gmail.com?subject=${encodeURIComponent(
-                        `Request ${project.title} case study`,
-                      )}`}
-                      aria-label={`Ask JEKO about the ${project.title} case study`}
-                      className="absolute inset-0 focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-mint"
-                    />
-                  </article>
+                        aria-label={`Ask JEKO about the ${project.title} case study`}
+                        className="absolute inset-0 focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-mint"
+                      />
+                    </article>
+                  </Reveal>
                 ))}
               </div>
             ) : (

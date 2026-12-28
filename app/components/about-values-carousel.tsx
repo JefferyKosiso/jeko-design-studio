@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 
 import { aboutSlides } from "../data/about-page";
-import { scrollRevealClassName } from "../lib/tailwind-classes";
 
-const slideIntervalMs = 2000;
+/** Long enough to read the longest statement before it changes. */
+const slideIntervalMs = 6000;
 
 export default function AboutValuesCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -39,7 +39,8 @@ export default function AboutValuesCarousel() {
     const updateVisibility = () => setIsDocumentVisible(!document.hidden);
     updateVisibility();
     document.addEventListener("visibilitychange", updateVisibility);
-    return () => document.removeEventListener("visibilitychange", updateVisibility);
+    return () =>
+      document.removeEventListener("visibilitychange", updateVisibility);
   }, []);
 
   useEffect(() => {
@@ -57,7 +58,13 @@ export default function AboutValuesCarousel() {
       setActiveIndex((index) => (index + 1) % aboutSlides.length);
     }, slideIntervalMs);
     return () => window.clearTimeout(timeout);
-  }, [activeIndex, isDocumentVisible, isInView, isPaused, prefersReducedMotion]);
+  }, [
+    activeIndex,
+    isDocumentVisible,
+    isInView,
+    isPaused,
+    prefersReducedMotion,
+  ]);
 
   return (
     <section
@@ -69,7 +76,7 @@ export default function AboutValuesCarousel() {
           setIsPaused(false);
         }
       }}
-      className={`${scrollRevealClassName} relative mx-5 mb-5 min-h-[460px] overflow-hidden rounded-2xl bg-ink px-5 py-14 text-center text-paper md:mx-5 md:min-h-[496px] md:px-12 md:py-20`}
+      className="relative mx-5 mb-5 min-h-[460px] overflow-hidden rounded-2xl bg-ink px-5 py-14 text-center text-paper md:mx-5 md:min-h-[496px] md:px-12 md:py-20"
     >
       <div
         key={activeSlide.id}
@@ -96,7 +103,11 @@ export default function AboutValuesCarousel() {
         )}
       </div>
 
-      <div className="mt-8 flex items-center justify-center gap-5" role="group" aria-label="Choose About section">
+      <div
+        className="mt-8 flex items-center justify-center gap-5"
+        role="group"
+        aria-label="Choose About section"
+      >
         {aboutSlides.map((slide, index) => (
           <button
             key={slide.id}

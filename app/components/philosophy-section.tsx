@@ -1,4 +1,3 @@
-import { scrollRevealClassName } from "../lib/tailwind-classes";
 import { ArrowTextLink } from "./ui/action-links";
 import TypewriterReveal from "./ui/typewriter-reveal";
 
@@ -7,7 +6,7 @@ export default function PhilosophySection() {
     <section
       id="approach"
       aria-label="Our philosophy"
-      className={`${scrollRevealClassName} relative mx-5 my-5 min-h-[652px] scroll-mt-[110px] overflow-hidden rounded-2xl bg-ink text-paper max-md:!animate-none max-md:mx-2 max-md:my-3 max-md:flex max-md:min-h-0 max-md:flex-col max-md:gap-10 max-md:rounded-xl max-md:px-8 max-md:py-12`}
+      className="relative mx-5 my-5 min-h-[652px] scroll-mt-[110px] overflow-hidden rounded-2xl bg-ink text-paper max-md:mx-2 max-md:my-3 max-md:flex max-md:min-h-0 max-md:flex-col max-md:gap-10 max-md:rounded-xl max-md:px-8 max-md:py-12"
     >
       <p className="absolute left-[7.1%] top-[7.8%] max-w-[78%] font-display text-[clamp(32px,4.45vw,64px)] leading-none tracking-[-0.08em] max-md:relative max-md:left-auto max-md:right-auto max-md:top-auto max-md:max-w-none max-md:text-[clamp(24px,6vw,28px)] max-md:leading-[1.18] max-md:tracking-[-0.06em]">
         <TypewriterReveal

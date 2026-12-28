@@ -15,7 +15,6 @@
   --font-action: "DM Sans", sans-serif;
   --animate-gentle-float: gentle-float 5s ease-in-out 1.2s infinite;
   --animate-client-logo-marquee: client-logo-marquee 34s linear infinite;
-  --animate-scroll-reveal: fade-up 1s linear both;
   --animate-typewriter-caret: typewriter-caret-blink 800ms steps(2, start) infinite;
 
   @keyframes fade-up {

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 import {
   projectCategories,
@@ -10,10 +10,8 @@ import {
 } from "../data/landing-page";
 import ArrowRightDark from "../assets/icons/arrow-right-dark.svg";
 import ArrowRightLight from "../assets/icons/arrow-right-light.svg";
-import { TypeHeading } from "./ui/type-heading";
+import { Reveal } from "./ui/reveal";
 
-const projectIntervalMs = 3500;
-const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 const mobilePresentationQuery = "(max-width: 767px)";
 
 function subscribeToMobilePresentation(callback: () => void) {
@@ -30,239 +28,35 @@ function getServerMobilePresentation() {
   return false;
 }
 
-function subscribeToMotionPreference(callback: () => void) {
-  const mediaQuery = window.matchMedia(reducedMotionQuery);
-  mediaQuery.addEventListener("change", callback);
-  return () => mediaQuery.removeEventListener("change", callback);
-}
-
-function getReducedMotionPreference() {
-  return window.matchMedia(reducedMotionQuery).matches;
-}
-
-function getServerMotionPreference() {
-  return false;
-}
-
 export default function FeaturedWorksSection() {
-  const sectionRef = useRef<HTMLElement>(null);
   const [activeCategory, setActiveCategory] =
     useState<ProjectCategory>("Branding & Design");
-  const [activeIndex, setActiveIndex] = useState(0); // for desktop 1-by-1
-  const [mobileStep, setMobileStep] = useState(0); // for mobile 2-at-a-go
-  const [sequenceStarted, setSequenceStarted] = useState(false);
-  const [sequenceComplete, setSequenceComplete] = useState(false);
-  const [loadedProjectImages, setLoadedProjectImages] = useState<Set<string>>(
-    () => new Set(),
-  );
+  const [activeIndex, setActiveIndex] = useState(0);
   const [failedProjectImages, setFailedProjectImages] = useState<Set<string>>(
     () => new Set(),
   );
 
-  const prefersReducedMotion = useSyncExternalStore(
-    subscribeToMotionPreference,
-    getReducedMotionPreference,
-    getServerMotionPreference,
-  );
   const isMobilePresentation = useSyncExternalStore(
     subscribeToMobilePresentation,
     getMobilePresentation,
     getServerMobilePresentation,
   );
 
-  const animationProjects = projects.filter((p) => p.featuredInAnimation);
-
-  // Group into pairs for mobile "two at a go"
-  const mobilePairs: (typeof projects)[] = [];
-  for (let i = 0; i < animationProjects.length; i += 2) {
-    mobilePairs.push(animationProjects.slice(i, i + 2));
-  }
-  const currentMobilePair = mobilePairs[mobileStep] || [];
-
-  const visibleProjects =
-    sequenceStarted && !sequenceComplete && !isMobilePresentation
-      ? animationProjects
-      : projects.filter(
-          (project) =>
-            project.category === activeCategory ||
-            project.additionalCategories?.includes(activeCategory),
-        );
-
+  const visibleProjects = projects.filter(
+    (project) =>
+      project.category === activeCategory ||
+      project.additionalCategories?.includes(activeCategory),
+  );
   const activeProject = visibleProjects[activeIndex];
-  const activeProjectImageReady = activeProject
-    ? loadedProjectImages.has(activeProject.image) ||
-      failedProjectImages.has(activeProject.image)
-    : false;
-
-  // Trigger on-scroll animation sequence for BOTH desktop and mobile
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (
-      !section ||
-      visibleProjects.length === 0 ||
-      prefersReducedMotion ||
-      sequenceComplete
-    )
-      return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        section.scrollIntoView({
-          behavior: isMobilePresentation ? "smooth" : "instant",
-          block: "start",
-        });
-        if (!isMobilePresentation) {
-          section.focus({ preventScroll: true });
-        }
-        setSequenceStarted(true);
-        observer.disconnect();
-      },
-      { threshold: 0.15 },
-    );
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, [
-    isMobilePresentation,
-    prefersReducedMotion,
-    sequenceComplete,
-    visibleProjects.length,
-  ]);
-
-  // Desktop step advancement
-  useEffect(() => {
-    if (
-      isMobilePresentation ||
-      !sequenceStarted ||
-      sequenceComplete ||
-      prefersReducedMotion ||
-      !activeProjectImageReady
-    ) {
-      return;
-    }
-
-    const timeout = window.setTimeout(() => {
-      if (activeIndex >= visibleProjects.length - 1) {
-        setSequenceComplete(true);
-        return;
-      }
-      setActiveIndex((index) => index + 1);
-    }, projectIntervalMs);
-
-    return () => window.clearTimeout(timeout);
-  }, [
-    activeIndex,
-    activeProjectImageReady,
-    isMobilePresentation,
-    prefersReducedMotion,
-    sequenceComplete,
-    sequenceStarted,
-    visibleProjects.length,
-  ]);
-
-  // Mobile step advancement: two at a go
-  useEffect(() => {
-    if (
-      !isMobilePresentation ||
-      !sequenceStarted ||
-      sequenceComplete ||
-      prefersReducedMotion
-    ) {
-      return;
-    }
-
-    const timeout = window.setTimeout(() => {
-      if (mobileStep >= mobilePairs.length - 1) {
-        setSequenceComplete(true);
-        return;
-      }
-      setMobileStep((step) => step + 1);
-    }, projectIntervalMs);
-
-    return () => window.clearTimeout(timeout);
-  }, [
-    isMobilePresentation,
-    mobilePairs.length,
-    mobileStep,
-    prefersReducedMotion,
-    sequenceComplete,
-    sequenceStarted,
-  ]);
-
-  // Scroll lock for BOTH desktop and mobile during presentation
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || !sequenceStarted || sequenceComplete) return;
-
-    const preventScrollWhilePresenting = (event: WheelEvent | TouchEvent) => {
-      if (!sequenceStarted || sequenceComplete) return;
-      event.preventDefault();
-    };
-
-    const preventKeyboardScroll = (event: KeyboardEvent) => {
-      if (!sequenceStarted || sequenceComplete) return;
-      if (event.key === "Escape") {
-        setSequenceComplete(true);
-        setSequenceStarted(false);
-        return;
-      }
-      if (
-        [
-          "ArrowDown",
-          "ArrowUp",
-          "PageDown",
-          "PageUp",
-          "Home",
-          "End",
-          " ",
-        ].includes(event.key)
-      ) {
-        event.preventDefault();
-      }
-    };
-
-    window.addEventListener("wheel", preventScrollWhilePresenting, {
-      passive: false,
-    });
-    document.addEventListener("touchmove", preventScrollWhilePresenting, {
-      passive: false,
-    });
-    window.addEventListener("keydown", preventKeyboardScroll);
-    return () => {
-      window.removeEventListener("wheel", preventScrollWhilePresenting);
-      document.removeEventListener("touchmove", preventScrollWhilePresenting);
-      window.removeEventListener("keydown", preventKeyboardScroll);
-    };
-  }, [sequenceComplete, sequenceStarted]);
 
   function selectCategory(category: ProjectCategory) {
     setActiveCategory(category);
     setActiveIndex(0);
-    setSequenceComplete(true);
-    setSequenceStarted(false);
-  }
-
-  function skipPresentation() {
-    setSequenceComplete(true);
-    setSequenceStarted(false);
-  }
-
-  function showPreviousProject() {
-    setActiveIndex((index) => Math.max(0, index - 1));
-  }
-
-  function showNextProject() {
-    if (activeIndex >= visibleProjects.length - 1) {
-      skipPresentation();
-      return;
-    }
-    setActiveIndex((index) => index + 1);
   }
 
   if (isMobilePresentation) {
     return (
       <section
-        ref={sectionRef}
         id="work"
         aria-labelledby="work-title"
         className="scroll-mt-[90px] bg-paper px-5 pb-12 pt-10 text-ink"
@@ -271,15 +65,13 @@ export default function FeaturedWorksSection() {
           <p className="font-body text-base leading-5 tracking-[-0.04em] text-ink-muted">
             Featured Works
           </p>
-          <TypeHeading
-            as="h2"
-            label="Built for Impact, Designed with purpose"
+          <h2
             id="work-title"
             className="mt-4 max-w-[380px] font-display text-[clamp(34px,9vw,44px)] leading-[1.04] tracking-[-0.07em]"
           >
             <span>Built for Impact, </span>
             <span className="text-ink-muted">Designed with purpose</span>
-          </TypeHeading>
+          </h2>
 
           <div
             role="group"
@@ -316,91 +108,15 @@ export default function FeaturedWorksSection() {
             </a>
           </div>
 
-          {/* Mobile animation: two at a go with pause lock */}
-          {sequenceStarted && !sequenceComplete ? (
-            <div className="mt-4 flex flex-col gap-3">
-              <div className="flex items-center justify-between rounded-lg bg-mint/10 px-3.5 py-2 text-xs text-ink">
-                <span className="font-medium text-mint">
-                  Featured preview ({mobileStep + 1} of {mobilePairs.length})
-                </span>
-                <button
-                  type="button"
-                  onClick={skipPresentation}
-                  className="font-action text-xs underline underline-offset-2 text-ink hover:text-mint"
-                >
-                  View all projects ↓
-                </button>
-              </div>
-
-              <div className="flex flex-col gap-3.5 animate-[fade-up_350ms_ease-out_both]">
-                {currentMobilePair.map((project) => (
-                  <article
-                    key={project.title}
-                    className="group relative aspect-[1.58/1] w-full overflow-hidden rounded-xl bg-ink shadow-md"
-                  >
-                    <Image
-                      src={project.image}
-                      alt={project.imageAlt}
-                      fill
-                      sizes="(max-width: 767px) 100vw, 600px"
-                      priority
-                      className="object-cover"
-                    />
-
-                    {/* Dark teal overlay card - it is there, does not animate from down */}
-                    <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-lg bg-deep-teal p-3.5 text-paper">
-                      <div className="min-w-0 flex-1">
-                        <h3 className="font-display text-lg font-semibold leading-tight tracking-[-0.04em] text-paper">
-                          {project.title}
-                        </h3>
-                        <p className="mt-0.5 line-clamp-1 font-body text-xs leading-snug tracking-[-0.02em] text-paper/85">
-                          {project.summary}
-                        </p>
-                      </div>
-
-                      <a
-                        href={`mailto:cd.jeko.co@gmail.com?subject=${encodeURIComponent(
-                          `Request ${project.title} case study`,
-                        )}`}
-                        className="group/link inline-flex shrink-0 items-center gap-1 font-action text-xs underline underline-offset-4 text-paper"
-                      >
-                        <span className="whitespace-nowrap">
-                          See Case study
-                        </span>
-                        <ArrowRightLight
-                          aria-hidden="true"
-                          className="size-3.5 shrink-0"
-                        />
-                      </a>
-                    </div>
-                  </article>
-                ))}
-              </div>
-
-              <div className="flex items-center justify-center gap-2 pt-1">
-                {mobilePairs.map((_, i) => (
-                  <span
-                    key={i}
-                    className={`size-2 rounded-full transition-colors ${
-                      i === mobileStep ? "bg-mint" : "bg-ink/20"
-                    }`}
-                  />
-                ))}
-              </div>
-            </div>
-          ) : (
-            /* Complete mobile list with overlay sitting in place */
-            <div
-              id="all-projects-mobile"
-              aria-label="Featured case studies"
-              className="mt-5 flex flex-col gap-4"
-            >
-              {visibleProjects.length > 0 ? (
-                visibleProjects.map((project, index) => (
-                  <article
-                    key={project.title}
-                    className="group relative aspect-[1.5/1] w-full overflow-hidden rounded-xl bg-ink shadow-md"
-                  >
+          <div
+            id="all-projects-mobile"
+            aria-label="Featured case studies"
+            className="mt-5 flex flex-col gap-4"
+          >
+            {visibleProjects.length > 0 ? (
+              visibleProjects.map((project, index) => (
+                <Reveal key={project.title}>
+                  <article className="group relative aspect-[1.5/1] w-full overflow-hidden rounded-xl bg-ink shadow-md">
                     <Image
                       src={project.image}
                       alt={project.imageAlt}
@@ -437,14 +153,14 @@ export default function FeaturedWorksSection() {
                       </a>
                     </div>
                   </article>
-                ))
-              ) : (
-                <p className="py-6 font-body text-base leading-relaxed text-ink-muted">
-                  More work in this discipline is on its way.
-                </p>
-              )}
-            </div>
-          )}
+                </Reveal>
+              ))
+            ) : (
+              <p className="py-6 font-body text-base leading-relaxed text-ink-muted">
+                More work in this discipline is on its way.
+              </p>
+            )}
+          </div>
         </div>
       </section>
     );
@@ -453,10 +169,8 @@ export default function FeaturedWorksSection() {
   // Desktop view
   return (
     <section
-      ref={sectionRef}
       id="work"
       aria-labelledby="work-title"
-      tabIndex={-1}
       className="scroll-mt-[110px] bg-paper pb-12 pt-10 text-ink md:pb-16 md:pt-[39px]"
     >
       <div className="mx-auto flex min-h-[calc(100svh-170px)] max-w-[1200px] flex-col px-5 sm:px-6 lg:px-0 max-md:min-h-0">
@@ -465,14 +179,12 @@ export default function FeaturedWorksSection() {
             <p className="font-body text-[32px] leading-8 tracking-[-0.08em] text-ink-muted">
               Featured Works
             </p>
-            <TypeHeading
-              as="h2"
-              label="Built for Impact, Designed with purpose"
+            <h2
               id="work-title"
               className="mt-5 max-w-[464px] font-display text-[clamp(38px,3.34vw,48px)] leading-none tracking-[-0.08em]"
             >
               Built for Impact, Designed with purpose
-            </TypeHeading>
+            </h2>
           </div>
 
           <div className="flex flex-col items-start gap-4 lg:items-end">
@@ -529,11 +241,6 @@ export default function FeaturedWorksSection() {
                 sizes="(max-width: 768px) calc(100vw - 40px), 1200px"
                 priority={activeProject.title === "Kacxs Energy"}
                 unoptimized={activeProject.image.endsWith(".svg")}
-                onLoad={() => {
-                  setLoadedProjectImages((loaded) =>
-                    new Set(loaded).add(activeProject.image),
-                  );
-                }}
                 onError={() => {
                   setFailedProjectImages((failed) =>
                     new Set(failed).add(activeProject.image),
@@ -594,23 +301,12 @@ export default function FeaturedWorksSection() {
               className="mr-auto font-body text-sm text-ink-muted"
               aria-live="off"
             >
-              {sequenceComplete
-                ? "Case studies"
-                : `Project ${activeIndex + 1} of ${visibleProjects.length} · changes every 3.5 seconds`}
+              Project {activeIndex + 1} of {visibleProjects.length}
             </p>
-            {!sequenceComplete && (
-              <button
-                type="button"
-                onClick={skipPresentation}
-                className="mr-2 rounded-sm px-3 py-2 font-body text-sm text-ink underline underline-offset-4 transition-colors hover:text-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
-              >
-                Skip presentation
-              </button>
-            )}
             <button
               type="button"
               aria-label="Previous featured project"
-              onClick={showPreviousProject}
+              onClick={() => setActiveIndex(activeIndex - 1)}
               disabled={activeIndex === 0}
               className="inline-flex size-10 items-center justify-center rounded-full border border-ink/20 transition-colors hover:border-mint hover:bg-mint hover:text-paper disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
             >
@@ -622,10 +318,8 @@ export default function FeaturedWorksSection() {
             <button
               type="button"
               aria-label="Next featured project"
-              onClick={showNextProject}
-              disabled={
-                sequenceComplete && activeIndex === visibleProjects.length - 1
-              }
+              onClick={() => setActiveIndex(activeIndex + 1)}
+              disabled={activeIndex === visibleProjects.length - 1}
               className="inline-flex size-10 items-center justify-center rounded-full border border-ink/20 transition-colors hover:border-mint hover:bg-mint hover:text-paper disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
             >
               <ArrowRightDark aria-hidden="true" className="size-5" />

@@ -1,4 +1,3 @@
-import { scrollRevealClassName } from "../lib/tailwind-classes";
 import { ProjectCta } from "./ui/action-links";
 import { TypeHeading } from "./ui/type-heading";
 
@@ -11,9 +10,7 @@ export default function ContactCtaSection() {
       aria-labelledby="contact-title"
       className="scroll-mt-[110px] bg-paper px-5 py-[72px] text-center text-ink"
     >
-      <div
-        className={`${scrollRevealClassName} mx-auto flex max-w-[720px] flex-col items-center max-md:!animate-none`}
-      >
+      <div className="mx-auto flex max-w-[720px] flex-col items-center">
         <p className="font-body text-[32px] leading-8 tracking-[-0.08em] text-ink-muted">
           Have a Business problem?
         </p>

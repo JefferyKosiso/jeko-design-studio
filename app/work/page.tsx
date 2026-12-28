@@ -4,6 +4,7 @@ import SelectedWorkSection from "../components/selected-work-section";
 import SiteFooter from "../components/site-footer";
 import WorkCtaSection from "../components/work-cta-section";
 import WorkHeroSection from "../components/work-hero-section";
+import { Reveal } from "../components/ui/reveal";
 
 export const metadata: Metadata = {
   title: "Work & Services - JEKO Design Studio",
@@ -16,15 +17,19 @@ export default function WorkPage() {
     <>
       <main>
         <WorkHeroSection />
-        <SelectedWorkSection />
-                <div className="h-7.5 w-full hidden lg:block bg-black"></div>
-                                <div className="h-3.25 w-full lg:hidden block bg-black"></div>
+        <Reveal section>
+          <SelectedWorkSection />
+        </Reveal>
+        <div className="h-7.5 w-full hidden lg:block bg-black"></div>
+        <div className="h-3.25 w-full lg:hidden block bg-black"></div>
 
-
-        <WorkCtaSection />
+        <Reveal section>
+          <WorkCtaSection />
+        </Reveal>
       </main>
-      <SiteFooter />
+      <Reveal section>
+        <SiteFooter />
+      </Reveal>
     </>
   );
 }
-

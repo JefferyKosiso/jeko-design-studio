@@ -7,6 +7,7 @@ import AboutTeamSection from "../components/about-team-section";
 import AboutValuesCarousel from "../components/about-values-carousel";
 import SiteFooter from "../components/site-footer";
 import { TypeHeading } from "../components/ui/type-heading";
+import { Reveal } from "../components/ui/reveal";
 
 export const metadata: Metadata = {
   title: "About JEKO Design Studio",
@@ -31,21 +32,33 @@ export default function AboutPage() {
             About Us
           </TypeHeading>
         </section>
-        <AboutStory />
+        <Reveal section>
+          <AboutStory />
+        </Reveal>
         <div className="h-7.5 w-full hidden lg:block bg-black"></div>
 
-        <AboutStatement />
+        <Reveal section>
+          <AboutStatement />
+        </Reveal>
         <div className="h-7.5 w-full hidden lg:block bg-black"></div>
 
-        <AboutTeamSection />
+        <Reveal section>
+          <AboutTeamSection />
+        </Reveal>
         <div className="h-7.5 w-full mb-[20px] hidden lg:block bg-black"></div>
 
-        <AboutValuesCarousel />
+        <Reveal section>
+          <AboutValuesCarousel />
+        </Reveal>
         <div className="h-7.5 w-full hidden lg:block bg-black"></div>
 
-        <AboutProjectSection />
+        <Reveal section>
+          <AboutProjectSection />
+        </Reveal>
       </main>
-      <SiteFooter />
+      <Reveal section>
+        <SiteFooter />
+      </Reveal>
     </>
   );
 }

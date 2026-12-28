@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-import { scrollRevealClassName } from "../lib/tailwind-classes";
 import TypewriterReveal from "./ui/typewriter-reveal";
 
 const statementWords = ["Matter", "Clear", "Work"] as const;
@@ -26,7 +25,8 @@ export default function AboutStatement() {
     const updateVisibility = () => setIsDocumentVisible(!document.hidden);
     updateVisibility();
     document.addEventListener("visibilitychange", updateVisibility);
-    return () => document.removeEventListener("visibilitychange", updateVisibility);
+    return () =>
+      document.removeEventListener("visibilitychange", updateVisibility);
   }, []);
 
   useEffect(() => {
@@ -45,7 +45,7 @@ export default function AboutStatement() {
   return (
     <section
       aria-labelledby="about-statement-title"
-      className={`${scrollRevealClassName} scroll-mt-[110px] bg-paper px-5 py-12 text-ink md:px-10 md:py-20`}
+      className="scroll-mt-[110px] bg-paper px-5 py-12 text-ink md:px-10 md:py-20"
     >
       <div className="mx-auto max-w-[945px] overflow-hidden border-y border-ink py-7 md:py-8">
         <h2

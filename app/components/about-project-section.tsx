@@ -1,5 +1,4 @@
 import ContactForm from "./contact-form";
-import { scrollRevealClassName } from "../lib/tailwind-classes";
 import { TypeHeading } from "./ui/type-heading";
 
 export default function AboutProjectSection() {
@@ -7,7 +6,7 @@ export default function AboutProjectSection() {
     <section
       id="about-start-project"
       aria-labelledby="about-project-title"
-      className={`${scrollRevealClassName} min-h-[480px] scroll-mt-[110px] bg-paper px-5 py-14 text-ink md:px-10 md:py-20`}
+      className="min-h-[480px] scroll-mt-[110px] bg-paper px-5 py-14 text-ink md:px-10 md:py-20"
     >
       <div className="mx-auto grid max-w-[1200px] gap-10 lg:grid-cols-[minmax(0,1fr)_407px] lg:items-start lg:gap-[70px]">
         <div>

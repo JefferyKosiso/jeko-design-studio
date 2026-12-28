@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { services } from "../data/landing-page";
-import { scrollRevealClassName } from "../lib/tailwind-classes";
 import { useInView } from "../lib/use-in-view";
 import ReadingLens from "./ui/reading-lens";
 import { ArrowTextLink, ProjectCta } from "./ui/action-links";
@@ -91,9 +90,7 @@ export default function ServicesSection() {
       aria-labelledby="services-title"
       className="scroll-mt-[110px] bg-paper text-ink"
     >
-      <div
-        className={`${scrollRevealClassName} mx-auto max-w-[1200px] px-5 pb-[62px] pt-20 sm:px-6 xl:px-0 max-md:!animate-none max-md:pb-20 max-md:pt-12`}
-      >
+      <div className="mx-auto max-w-[1200px] px-5 pb-[62px] pt-20 sm:px-6 xl:px-0 max-md:pb-20 max-md:pt-12">
         <ReadingLens className="mx-auto max-w-[1200px]">
           <TypeHeading
             as="h1"

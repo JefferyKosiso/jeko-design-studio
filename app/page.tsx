@@ -5,20 +5,33 @@ import PhilosophySection from "./components/philosophy-section";
 import ServicesSection from "./components/services-section";
 import SiteFooter from "./components/site-footer";
 import TestimonialsSection from "./components/testimonials-section";
+import { Reveal } from "./components/ui/reveal";
 
 export default function Home() {
   return (
     <>
       <main>
         <HeroSection />
-        <ServicesSection />
-        <FeaturedWorksSection />
+        <Reveal section>
+          <ServicesSection />
+        </Reveal>
+        <Reveal section>
+          <FeaturedWorksSection />
+        </Reveal>
         <div className="h-7.5 w-full hidden lg:block bg-black"></div>
-        <PhilosophySection />
-        <TestimonialsSection />
-        <ContactCtaSection />
+        <Reveal section>
+          <PhilosophySection />
+        </Reveal>
+        <Reveal section>
+          <TestimonialsSection />
+        </Reveal>
+        <Reveal section>
+          <ContactCtaSection />
+        </Reveal>
       </main>
-      <SiteFooter />
+      <Reveal section>
+        <SiteFooter />
+      </Reveal>
     </>
   );
 }

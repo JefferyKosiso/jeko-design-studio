@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 import { teamMembers } from "../data/about-page";
-import { scrollRevealClassName } from "../lib/tailwind-classes";
 import { Reveal } from "./ui/reveal";
 import { TypeHeading } from "./ui/type-heading";
 
@@ -9,7 +8,7 @@ export default function AboutTeamSection() {
   return (
     <section
       aria-labelledby="about-team-title"
-      className={`${scrollRevealClassName} scroll-mt-[110px] bg-paper px-5 py-12 text-ink md:px-10 md:py-20`}
+      className="scroll-mt-[110px] bg-paper px-5 py-12 text-ink md:px-10 md:py-20"
     >
       <div className="mx-auto max-w-[1200px]">
         <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between md:mb-16">

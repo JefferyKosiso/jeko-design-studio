@@ -3,7 +3,6 @@ import Link from "next/link";
 
 import LocationPin from "../assets/icons/location-pin.svg";
 import { footerLinks } from "../data/landing-page";
-import { scrollRevealClassName } from "../lib/tailwind-classes";
 
 function FooterLinkColumn({
   title,
@@ -40,7 +39,7 @@ function FooterLinkColumn({
 export default function SiteFooter() {
   return (
     <footer className="bg-ink text-paper">
-      <div className={`${scrollRevealClassName} mx-auto grid max-w-[1200px] gap-12 px-4 pb-12 pt-14 md:grid-cols-[minmax(0,1fr)_150px_220px] md:gap-10 md:px-0 md:pb-0 md:pt-[62px] max-md:!animate-none max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-20 max-md:px-5 max-md:pt-12`}>
+      <div className="mx-auto grid max-w-[1200px] gap-12 px-4 pb-12 pt-14 md:grid-cols-[minmax(0,1fr)_150px_220px] md:gap-10 md:px-0 md:pb-0 md:pt-[62px] max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-20 max-md:px-5 max-md:pt-12">
         <div className="flex flex-col items-start max-md:col-span-2">
           <Link href="/" aria-label="JEKO Design Studio home">
             <Image
@@ -72,7 +71,10 @@ export default function SiteFooter() {
         </div>
 
         <FooterLinkColumn title="Explore" links={footerLinks.explore} />
-        <FooterLinkColumn title="Connect and Contact" links={footerLinks.connect} />
+        <FooterLinkColumn
+          title="Connect and Contact"
+          links={footerLinks.connect}
+        />
       </div>
 
       <div className="mt-0 border-t border-mint px-5 md:mt-6 md:px-0">
