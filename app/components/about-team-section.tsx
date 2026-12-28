@@ -61,7 +61,7 @@ export default function AboutTeamSection() {
                   <h3 className="font-body text-xl font-medium leading-tight tracking-[-0.03em]">
                     {member.name}
                   </h3>
-                  <p className="rounded-sm bg-mint px-2 py-1 font-body text-[13px] leading-snug tracking-[-0.02em]">
+                  <p className="rounded-sm bg-mint px-2 py-1 font-body text-[13px] leading-snug tracking-[-0.02em] lg:text-xs">
                     {member.role}
                   </p>
                 </div>

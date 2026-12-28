@@ -29,10 +29,10 @@ export const teamMembers: TeamMember[] = [
     role: "Video editor & Motion designer",
     photo: "/images/team/daniel-nnalue.jpg",
   },
-  // PLACEHOLDER: add the fourth member's name, role and photo here.
   {
-    name: "Name to come",
-    role: "Role to come",
+    name: "Victor Maxwell",
+    role: "Social media & Marketing strategist",
+    photo: "/images/team/victor-maxwell.jpg",
   },
 ];
 
