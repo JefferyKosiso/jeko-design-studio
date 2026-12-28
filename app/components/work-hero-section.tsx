@@ -1,5 +1,6 @@
 import ArrowRightLight from "../assets/icons/arrow-right-light.svg";
 import ArrowUpRight from "../assets/icons/arrow-up-right.svg";
+import { TypeHeading } from "./ui/type-heading";
 
 export default function WorkHeroSection() {
   return (
@@ -8,14 +9,18 @@ export default function WorkHeroSection() {
       className="relative isolate mx-5 mt-5 flex min-h-[580px] scroll-mt-[110px] flex-col items-center justify-center overflow-hidden rounded-2xl bg-ink bg-[url('/images/hero-grid-background.svg')] bg-[position:center_12px] bg-[length:100%_auto] bg-no-repeat px-5 py-28 text-center text-paper max-md:mx-2 max-md:mt-2.5 max-md:min-h-[520px] max-md:rounded-xl max-md:bg-[length:auto_100%] max-md:pb-16 max-md:pt-28 md:min-h-[660px] md:py-36"
     >
       <div className="mx-auto flex max-w-[1040px] flex-col items-center">
-        <h1 className="font-display text-[clamp(34px,5.5vw,78px)] font-normal leading-[1.08] tracking-[-0.06em] text-paper">
+        <TypeHeading
+          as="h1"
+          label="We create work designed to move businesses forward"
+          className="font-display text-[clamp(34px,5.5vw,78px)] font-normal leading-[1.08] tracking-[-0.06em] text-paper"
+        >
           <span>We create work designed </span>
           <span className="text-paper/60">to</span>
           <br className="hidden sm:inline" />
           <span> move </span>
           <span className="font-semibold text-paper">businesses</span>
           <span> forward</span>
-        </h1>
+        </TypeHeading>
 
         <p className="mt-6 max-w-[700px] font-body text-base leading-relaxed tracking-[-0.02em] text-paper/75 md:text-lg">
           From brand identity and digital experiences to product design and
@@ -50,4 +55,3 @@ export default function WorkHeroSection() {
     </section>
   );
 }
-

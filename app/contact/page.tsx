@@ -5,6 +5,7 @@ import ContactForm from "../components/contact-form";
 import SiteFooter from "../components/site-footer";
 import ContactSocialIcons from "../assets/icons/contact-social-icons.svg";
 import LocationPin from "../assets/icons/location-pin.svg";
+import { TypeHeading } from "../components/ui/type-heading";
 
 export const metadata: Metadata = {
   title: "Contact JEKO Design Studio",
@@ -17,9 +18,8 @@ export default function ContactPage() {
     <>
       <main>
         <ContactHeroSection />
-                        <div className="h-7.5 w-full hidden lg:block bg-black"></div>
-                                                        <div className="h-8.5 w-full lg:hidden block bg-black"></div>
-
+        <div className="h-7.5 w-full hidden lg:block bg-black"></div>
+        <div className="h-8.5 w-full lg:hidden block bg-black"></div>
 
         <section
           id="start-project"
@@ -31,19 +31,20 @@ export default function ContactPage() {
               <p className="font-body text-[28px] hidden lg:block leading-8 tracking-[-0.08em] text-paper/60 md:text-[32px]">
                 Contact us
               </p>
-               <p className="font-body text-[28px] lg:hidden leading-8 tracking-[-0.08em] text-paper/60 md:text-[32px]">
+              <p className="font-body text-[28px] lg:hidden leading-8 tracking-[-0.08em] text-paper/60 md:text-[32px]">
                 Start a project
               </p>
-              <h2
+              <TypeHeading
+                as="h2"
+                label="Let us know what you are building"
                 id="contact-form-title"
                 className="mt-4 font-display text-[clamp(38px,4.45vw,64px)] leading-[1.02] tracking-[-0.08em]"
               >
                 Let us know <span className="text-paper/60">what </span>
                 <br className="hidden sm:block" />
-                                <br className="sm:hidden block" />
-
+                <br className="sm:hidden block" />
                 <span className="text-paper/60">you are</span> building
-              </h2>
+              </TypeHeading>
             </div>
 
             <div className="mt-8 md:mt-10">
@@ -54,7 +55,7 @@ export default function ContactPage() {
               <p className="max-w-[1280px] font-display text-[clamp(32px,5vw,72px)] leading-[1.02] tracking-[-0.08em]">
                 <span className="text-paper/60">
                   For partnerships, general inquiries or something that doesn’t
-                  quite fit the form, 
+                  quite fit the form,
                 </span>
                 reach us directly.
               </p>
@@ -81,7 +82,7 @@ export default function ContactPage() {
             </div>
           </div>
         </section>
-                      <div className="h-7.5 mb-7.5 w-full hidden lg:block bg-black"></div>
+        <div className="h-7.5 mb-7.5 w-full hidden lg:block bg-black"></div>
       </main>
 
       <SiteFooter />

@@ -12,6 +12,7 @@ import {
 import { testimonials } from "../data/landing-page";
 import { scrollRevealClassName } from "../lib/tailwind-classes";
 import ArrowRightDark from "../assets/icons/arrow-right-dark.svg";
+import { TypeHeading } from "./ui/type-heading";
 
 const desktopQuery = "(min-width: 768px)";
 const mobileQuery = "(max-width: 767px)";
@@ -97,7 +98,8 @@ export default function TestimonialsSection() {
     const updateVisibility = () => setIsDocumentVisible(!document.hidden);
     updateVisibility();
     document.addEventListener("visibilitychange", updateVisibility);
-    return () => document.removeEventListener("visibilitychange", updateVisibility);
+    return () =>
+      document.removeEventListener("visibilitychange", updateVisibility);
   }, []);
 
   useEffect(() => {
@@ -175,13 +177,17 @@ export default function TestimonialsSection() {
       }}
       className="scroll-mt-[110px] bg-paper pb-[64px] pt-12 text-ink md:pb-[87px] md:pt-[60px] max-md:!animate-none"
     >
-      <div className={`${scrollRevealClassName} mx-auto mb-10 grid max-w-[1200px] gap-5 px-5 md:mb-10 md:grid-cols-[1fr_1fr] md:items-center md:gap-8 xl:px-0 max-md:!animate-none max-md:mb-8 max-md:gap-3`}>
-        <h2
+      <div
+        className={`${scrollRevealClassName} mx-auto mb-10 grid max-w-[1200px] gap-5 px-5 md:mb-10 md:grid-cols-[1fr_1fr] md:items-center md:gap-8 xl:px-0 max-md:!animate-none max-md:mb-8 max-md:gap-3`}
+      >
+        <TypeHeading
+          as="h2"
+          label="Our Clients Remarks"
           id="testimonials-title"
           className="font-display text-[clamp(42px,4.45vw,64px)] leading-none tracking-[-0.08em] max-md:text-[clamp(30px,8vw,36px)] max-md:leading-[1.06] max-md:tracking-[-0.065em]"
         >
           Our Clients Remarks
-        </h2>
+        </TypeHeading>
         <p className="font-body text-xl leading-[1.3] tracking-[-0.08em] text-ink-muted md:justify-self-end md:text-2xl">
           We work with people who take their business seriously.
         </p>
@@ -239,8 +245,15 @@ export default function TestimonialsSection() {
         </div>
       </div>
 
-      <div className="mx-5 mt-4 flex items-center justify-end gap-3 md:hidden" role="group" aria-label="Client remarks controls">
-        <span className="mr-auto font-body text-sm text-ink-muted" aria-live="polite">
+      <div
+        className="mx-5 mt-4 flex items-center justify-end gap-3 md:hidden"
+        role="group"
+        aria-label="Client remarks controls"
+      >
+        <span
+          className="mr-auto font-body text-sm text-ink-muted"
+          aria-live="polite"
+        >
           {firstVisibleIndex + 1} / {finalIndex + 1}
         </span>
         <button
@@ -262,7 +275,8 @@ export default function TestimonialsSection() {
       </div>
 
       <p className="sr-only" aria-live="polite" aria-atomic="true">
-        Showing client remarks {firstVisibleIndex + 1} to {lastVisibleIndex} of {testimonials.length}
+        Showing client remarks {firstVisibleIndex + 1} to {lastVisibleIndex} of{" "}
+        {testimonials.length}
       </p>
     </section>
   );

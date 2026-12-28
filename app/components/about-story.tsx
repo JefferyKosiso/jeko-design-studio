@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { scrollRevealClassName } from "../lib/tailwind-classes";
+import { TypeHeading } from "./ui/type-heading";
 
 export default function AboutStory() {
   return (
@@ -13,12 +14,14 @@ export default function AboutStory() {
           <p className="font-body text-[28px] leading-8 tracking-[-0.08em] text-ink-muted md:text-[32px]">
             Who we are
           </p>
-          <h2
+          <TypeHeading
+            as="h2"
+            label="A creative agency, built around ideas that matter"
             id="about-story-title"
             className="mt-3 font-display text-[clamp(38px,3.34vw,48px)] leading-none tracking-[-0.08em]"
           >
             A creative agency, built around ideas that matter
-          </h2>
+          </TypeHeading>
         </div>
         <div className="space-y-3 font-body text-base leading-[1.37] tracking-[-0.02em] text-ink/80">
           <p>

@@ -10,6 +10,7 @@ import {
 } from "../data/landing-page";
 import ArrowRightDark from "../assets/icons/arrow-right-dark.svg";
 import ArrowRightLight from "../assets/icons/arrow-right-light.svg";
+import { TypeHeading } from "./ui/type-heading";
 
 const projectIntervalMs = 3500;
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
@@ -45,9 +46,8 @@ function getServerMotionPreference() {
 
 export default function FeaturedWorksSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [activeCategory, setActiveCategory] = useState<ProjectCategory>(
-    "Branding & Design",
-  );
+  const [activeCategory, setActiveCategory] =
+    useState<ProjectCategory>("Branding & Design");
   const [activeIndex, setActiveIndex] = useState(0); // for desktop 1-by-1
   const [mobileStep, setMobileStep] = useState(0); // for mobile 2-at-a-go
   const [sequenceStarted, setSequenceStarted] = useState(false);
@@ -97,12 +97,21 @@ export default function FeaturedWorksSection() {
   // Trigger on-scroll animation sequence for BOTH desktop and mobile
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section || visibleProjects.length === 0 || prefersReducedMotion || sequenceComplete) return;
+    if (
+      !section ||
+      visibleProjects.length === 0 ||
+      prefersReducedMotion ||
+      sequenceComplete
+    )
+      return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
-        section.scrollIntoView({ behavior: isMobilePresentation ? "smooth" : "instant", block: "start" });
+        section.scrollIntoView({
+          behavior: isMobilePresentation ? "smooth" : "instant",
+          block: "start",
+        });
         if (!isMobilePresentation) {
           section.focus({ preventScroll: true });
         }
@@ -113,7 +122,12 @@ export default function FeaturedWorksSection() {
     );
     observer.observe(section);
     return () => observer.disconnect();
-  }, [isMobilePresentation, prefersReducedMotion, sequenceComplete, visibleProjects.length]);
+  }, [
+    isMobilePresentation,
+    prefersReducedMotion,
+    sequenceComplete,
+    visibleProjects.length,
+  ]);
 
   // Desktop step advancement
   useEffect(() => {
@@ -193,9 +207,15 @@ export default function FeaturedWorksSection() {
         return;
       }
       if (
-        ["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(
-          event.key,
-        )
+        [
+          "ArrowDown",
+          "ArrowUp",
+          "PageDown",
+          "PageUp",
+          "Home",
+          "End",
+          " ",
+        ].includes(event.key)
       ) {
         event.preventDefault();
       }
@@ -251,13 +271,15 @@ export default function FeaturedWorksSection() {
           <p className="font-body text-base leading-5 tracking-[-0.04em] text-ink-muted">
             Featured Works
           </p>
-          <h2
+          <TypeHeading
+            as="h2"
+            label="Built for Impact, Designed with purpose"
             id="work-title"
             className="mt-4 max-w-[380px] font-display text-[clamp(34px,9vw,44px)] leading-[1.04] tracking-[-0.07em]"
           >
             <span>Built for Impact, </span>
             <span className="text-ink-muted">Designed with purpose</span>
-          </h2>
+          </TypeHeading>
 
           <div
             role="group"
@@ -342,7 +364,9 @@ export default function FeaturedWorksSection() {
                         )}`}
                         className="group/link inline-flex shrink-0 items-center gap-1 font-action text-xs underline underline-offset-4 text-paper"
                       >
-                        <span className="whitespace-nowrap">See Case study</span>
+                        <span className="whitespace-nowrap">
+                          See Case study
+                        </span>
                         <ArrowRightLight
                           aria-hidden="true"
                           className="size-3.5 shrink-0"
@@ -403,7 +427,9 @@ export default function FeaturedWorksSection() {
                         )}`}
                         className="group/link inline-flex shrink-0 items-center gap-1 font-action text-xs underline underline-offset-4 text-paper sm:text-sm"
                       >
-                        <span className="whitespace-nowrap">See Case study</span>
+                        <span className="whitespace-nowrap">
+                          See Case study
+                        </span>
                         <ArrowRightLight
                           aria-hidden="true"
                           className="size-3.5 shrink-0"
@@ -439,12 +465,14 @@ export default function FeaturedWorksSection() {
             <p className="font-body text-[32px] leading-8 tracking-[-0.08em] text-ink-muted">
               Featured Works
             </p>
-            <h2
+            <TypeHeading
+              as="h2"
+              label="Built for Impact, Designed with purpose"
               id="work-title"
               className="mt-5 max-w-[464px] font-display text-[clamp(38px,3.34vw,48px)] leading-none tracking-[-0.08em]"
             >
               Built for Impact, Designed with purpose
-            </h2>
+            </TypeHeading>
           </div>
 
           <div className="flex flex-col items-start gap-4 lg:items-end">
@@ -562,7 +590,10 @@ export default function FeaturedWorksSection() {
 
         {visibleProjects.length > 1 && (
           <div className="mt-4 flex shrink-0 items-center justify-end gap-3">
-            <p className="mr-auto font-body text-sm text-ink-muted" aria-live="off">
+            <p
+              className="mr-auto font-body text-sm text-ink-muted"
+              aria-live="off"
+            >
               {sequenceComplete
                 ? "Case studies"
                 : `Project ${activeIndex + 1} of ${visibleProjects.length} · changes every 3.5 seconds`}
@@ -583,13 +614,18 @@ export default function FeaturedWorksSection() {
               disabled={activeIndex === 0}
               className="inline-flex size-10 items-center justify-center rounded-full border border-ink/20 transition-colors hover:border-mint hover:bg-mint hover:text-paper disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
             >
-              <ArrowRightDark aria-hidden="true" className="size-5 rotate-180" />
+              <ArrowRightDark
+                aria-hidden="true"
+                className="size-5 rotate-180"
+              />
             </button>
             <button
               type="button"
               aria-label="Next featured project"
               onClick={showNextProject}
-              disabled={sequenceComplete && activeIndex === visibleProjects.length - 1}
+              disabled={
+                sequenceComplete && activeIndex === visibleProjects.length - 1
+              }
               className="inline-flex size-10 items-center justify-center rounded-full border border-ink/20 transition-colors hover:border-mint hover:bg-mint hover:text-paper disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
             >
               <ArrowRightDark aria-hidden="true" className="size-5" />

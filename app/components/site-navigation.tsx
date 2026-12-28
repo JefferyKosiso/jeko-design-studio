@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+import { BookCall } from "./ui/book-call";
+
 const navigationLinks = [
   { label: "Home", href: "/", page: "home" },
   { label: "About us", href: "/about", page: "about" },
@@ -28,7 +30,9 @@ export default function SiteNavigation() {
         : "home";
 
   const isOnDarkHero =
-    (currentPage === "home" || currentPage === "about" || currentPage === "work") &&
+    (currentPage === "home" ||
+      currentPage === "about" ||
+      currentPage === "work") &&
     !isScrolled;
 
   // Requirement 1: Logo should not be there before scroll on landing page, only after scroll
@@ -52,9 +56,10 @@ export default function SiteNavigation() {
     ? "h-[76px] max-lg:h-14 px-5 max-lg:px-4 py-0"
     : "h-[100px] max-lg:h-16 px-6 lg:px-[clamp(24px,8vw,120px)] max-lg:px-4";
 
-  const logoSrc = isScrolled || currentPage === "contact"
-    ? "/images/jeko-dark-logo.svg"
-    : "/images/jeko-footer-logo.svg";
+  const logoSrc =
+    isScrolled || currentPage === "contact"
+      ? "/images/jeko-dark-logo.svg"
+      : "/images/jeko-footer-logo.svg";
 
   // Requirement 3: The Book a call button on scroll should NOT change
   const actionColor = "bg-amber text-paper hover:bg-amber/90";
@@ -167,26 +172,26 @@ export default function SiteNavigation() {
         </nav>
 
         {/* Desktop: Book a call CTA (amber, never changes on scroll) */}
-        <Link
-          href="/contact"
+        <BookCall
           className={`col-start-3 row-start-1 hidden lg:inline-flex min-h-12 items-center justify-self-end rounded-sm px-5 py-0 font-action text-base tracking-[-0.04em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint ${actionColor}`}
         >
           Book a call
-        </Link>
+        </BookCall>
 
         {/* Mobile: Book a call pill (col 2) */}
-        <Link
-          href="/contact"
+        <BookCall
           className={`col-start-2 row-start-1 inline-flex lg:hidden min-h-10 items-center justify-center rounded-sm px-4 py-2 font-action text-sm font-medium tracking-[-0.03em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint ${actionColor}`}
         >
           Book a call
-        </Link>
+        </BookCall>
 
         {/* Mobile: Hamburger toggle button (col 3) */}
         <button
           ref={menuButtonRef}
           type="button"
-          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={
+            isMenuOpen ? "Close navigation menu" : "Open navigation menu"
+          }
           aria-expanded={isMenuOpen}
           aria-controls="mobile-navigation-links"
           onClick={() => setIsMenuOpen((open) => !open)}
@@ -196,7 +201,9 @@ export default function SiteNavigation() {
               : "text-ink hover:text-mint"
           }`}
         >
-          <span className="sr-only">{isMenuOpen ? "Close menu" : "Open menu"}</span>
+          <span className="sr-only">
+            {isMenuOpen ? "Close menu" : "Open menu"}
+          </span>
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"

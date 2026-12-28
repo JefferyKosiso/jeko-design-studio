@@ -1,0 +1,100 @@
+/* JEKO motion layer. Everything is visible without JavaScript or with reduced motion. */
+@keyframes jk-char {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes jk-caret {
+  0%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes jk-caret-end {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes jk-page {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes jk-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes jk-dialog {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .jk-type .jk-c {
+    opacity: 0;
+    position: relative;
+  }
+  .jk-type[data-play="true"] .jk-c {
+    animation: jk-char 1ms linear calc(var(--i) * var(--jk-step)) forwards;
+  }
+  .jk-type .jk-c::after {
+    content: "";
+    position: absolute;
+    right: -0.07em;
+    top: 0.12em;
+    bottom: 0.06em;
+    width: 0.05em;
+    background: var(--jk-caret, #34a18c);
+    opacity: 0;
+  }
+  .jk-type[data-play="true"] .jk-c::after {
+    animation: jk-caret var(--jk-step) linear calc(var(--i) * var(--jk-step));
+  }
+  .jk-type[data-play="true"] .jk-c[data-last]::after {
+    animation: jk-caret-end 0.8s linear calc(var(--i) * var(--jk-step)) 4;
+  }
+
+  .jk-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  .jk-reveal[data-play="true"] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--jk-delay, 0ms),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--jk-delay, 0ms);
+  }
+  .jk-page {
+    animation: jk-page 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .jk-glide {
+    transition:
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.3s;
+  }
+  .jk-dialog[open] {
+    animation: jk-dialog 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .jk-spin {
+    animation: jk-spin 0.8s linear infinite;
+  }
+}
+.jk-dialog::backdrop {
+  background: rgb(2 4 15 / 0.72);
+  backdrop-filter: blur(6px);
+}

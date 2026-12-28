@@ -10,6 +10,7 @@ import {
   projects,
   type ProjectCategory,
 } from "../data/landing-page";
+import { TypeHeading } from "./ui/type-heading";
 
 const mobileStepDurationMs = 3500;
 const mobileQuery = "(max-width: 767px)";
@@ -82,7 +83,8 @@ export default function SelectedWorkSection() {
   // Trigger mobile pause & animation when scrolled into view
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section || !isMobile || prefersReducedMotion || mobileAnimComplete) return;
+    if (!section || !isMobile || prefersReducedMotion || mobileAnimComplete)
+      return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -129,7 +131,8 @@ export default function SelectedWorkSection() {
   // Lock mobile touch scrolling while mobile animation is active
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section || !isMobile || !mobileAnimStarted || mobileAnimComplete) return;
+    if (!section || !isMobile || !mobileAnimStarted || mobileAnimComplete)
+      return;
 
     const lockTouch = (e: TouchEvent | WheelEvent) => {
       if (!mobileAnimStarted || mobileAnimComplete) return;
@@ -163,12 +166,14 @@ export default function SelectedWorkSection() {
       <div className="mx-auto max-w-[1240px]">
         {/* Header row: title + category filters */}
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <h2
+          <TypeHeading
+            as="h2"
+            label="Selected work"
             id="selected-work-title"
             className="font-display text-[clamp(32px,4.5vw,56px)] leading-none tracking-[-0.06em] text-ink"
           >
             Selected work
-          </h2>
+          </TypeHeading>
 
           <div
             role="group"
@@ -245,7 +250,10 @@ export default function SelectedWorkSection() {
                       className="group/link inline-flex shrink-0 items-center gap-1 font-action text-xs underline underline-offset-4 text-paper"
                     >
                       <span>See Case study</span>
-                      <ArrowRightLight aria-hidden="true" className="size-3.5" />
+                      <ArrowRightLight
+                        aria-hidden="true"
+                        className="size-3.5"
+                      />
                     </a>
                   </div>
                 </article>
@@ -303,7 +311,9 @@ export default function SelectedWorkSection() {
                         )}`}
                         className="group/link inline-flex shrink-0 items-center gap-1.5 font-action text-xs underline underline-offset-4 text-paper transition-colors hover:text-mint sm:gap-2 sm:text-sm md:text-base"
                       >
-                        <span className="whitespace-nowrap">See Case study</span>
+                        <span className="whitespace-nowrap">
+                          See Case study
+                        </span>
                         <ArrowRightLight
                           aria-hidden="true"
                           className="size-4 shrink-0 transition-transform duration-300 group-hover/link:translate-x-1 sm:size-5"

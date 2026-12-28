@@ -7,38 +7,34 @@ export type AboutSlide = {
   industries?: string[];
 };
 
-export const teamMembers = [
+export type TeamMember = {
+  name: string;
+  role: string;
+  photo?: string;
+};
+
+export const teamMembers: TeamMember[] = [
   {
     name: "Jeffery Nwankwo",
     role: "Founder and Creative director",
-    backgroundPositionClass: "bg-[position:0%_0%]",
-  },
-  {
-    name: "Victoria Ubani",
-    role: "Marketing Strategist",
-    backgroundPositionClass: "bg-[position:50%_0%]",
-  },
-  {
-    name: "Johnpaul Edeh",
-    role: "Full stack Developer and HOO",
-    backgroundPositionClass: "bg-[position:100%_0%]",
-  },
-  {
-    name: "Paschal Ezenwajiobi",
-    role: "Board Chairman and Designer",
-    backgroundPositionClass: "bg-[position:0%_100%]",
+    photo: "/images/team/jeffery-nwankwo.jpg",
   },
   {
     name: "Maxmillian Ogbuabor",
     role: "AI Backend Engineer and HOF",
-    backgroundPositionClass: "bg-[position:50%_100%]",
+    photo: "/images/team/maxmillian-ogbuabor.jpg",
   },
   {
     name: "Daniel T. Nnalue",
     role: "Video editor & Motion designer",
-    backgroundPositionClass: "bg-[position:100%_100%]",
+    photo: "/images/team/daniel-nnalue.jpg",
   },
-] as const;
+  // PLACEHOLDER: add the fourth member's name, role and photo here.
+  {
+    name: "Name to come",
+    role: "Role to come",
+  },
+];
 
 export const aboutSlides: AboutSlide[] = [
   {

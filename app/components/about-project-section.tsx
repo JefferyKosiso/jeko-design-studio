@@ -1,5 +1,6 @@
 import ContactForm from "./contact-form";
 import { scrollRevealClassName } from "../lib/tailwind-classes";
+import { TypeHeading } from "./ui/type-heading";
 
 export default function AboutProjectSection() {
   return (
@@ -13,18 +14,20 @@ export default function AboutProjectSection() {
           <p className="font-body text-[28px] leading-8 tracking-[-0.08em] text-ink-muted md:text-[32px]">
             Start a project
           </p>
-          <h2
+          <TypeHeading
+            as="h2"
+            label="We believe design and strategy is an investment, not an expense."
             id="about-project-title"
             className="mt-4 max-w-[560px] font-display text-[clamp(36px,3.34vw,48px)] leading-none tracking-[-0.08em]"
           >
             <span className="text-ink-muted">We believe </span>
-            design and strategy is an investment, {" "}
+            design and strategy is an investment,{" "}
             <span className="text-ink-muted">not an expense.</span>
-          </h2>
+          </TypeHeading>
           <p className="mt-5 max-w-[660px] font-body text-base leading-[1.4] text-ink-muted md:text-lg">
-            If you’re looking for a creative partner who wants to understand your
-            business, think with you and build with you, we’d like to hear from
-            you.
+            If you’re looking for a creative partner who wants to understand
+            your business, think with you and build with you, we’d like to hear
+            from you.
           </p>
         </div>
         <ContactForm variant="light" includeName={false} includeNote={false} />
