@@ -22,6 +22,10 @@ function FooterLinkColumn({
             {href ? (
               <Link
                 href={href}
+                {...(href.startsWith("https://") && {
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                })}
                 className="transition-colors hover:text-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
               >
                 {label}

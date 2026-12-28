@@ -124,7 +124,8 @@ export const projects: Project[] = [
     imageAlt:
       "Phoebe Beauty skincare UGC content creator holding cosmetics with under-eye patches.",
     categoryLabel: "UGC for audience building",
-    summary: "created retentive contents in beauty niche targeting woman, using UGC.",
+    summary:
+      "created retentive contents in beauty niche targeting woman, using UGC.",
     featuredInAnimation: true,
   },
 ];
@@ -152,6 +153,38 @@ export const testimonials = [
   },
 ];
 
+export type SocialId =
+  "linkedin" | "instagram" | "x" | "tiktok" | "facebook" | "whatsapp";
+
+const socialLinks: { id: SocialId; label: string; href?: string }[] = [
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/jeko-design-studio/",
+  },
+  {
+    id: "instagram",
+    label: "Instagram",
+    href: "https://www.instagram.com/jeko_design_studio",
+  },
+  { id: "x", label: "X (Twitter)", href: "https://x.com/jeko_ds" },
+  {
+    id: "tiktok",
+    label: "TikTok",
+    href: "https://www.tiktok.com/@jekodesignstudio",
+  },
+  // No page yet. Add its href and Facebook appears on the contact page and footer.
+  { id: "facebook", label: "Facebook" },
+  {
+    id: "whatsapp",
+    label: "WhatsApp",
+    href: "https://wa.me/message/5CG3ELG52C64J1",
+  },
+];
+
+/** Profiles that exist. Ones without a link are left off the site. */
+export const activeSocialLinks = socialLinks.filter((link) => link.href);
+
 export const footerLinks = {
   explore: [
     { label: "Work", href: "/work" },
@@ -160,12 +193,5 @@ export const footerLinks = {
     { label: "About us", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
-  connect: [
-    { label: "WhatsApp" },
-    { label: "LinkedIn" },
-    { label: "Twitter (X)" },
-    { label: "Instagram" },
-    { label: "Tiktok" },
-    { label: "Facebook" },
-  ],
+  connect: activeSocialLinks,
 };

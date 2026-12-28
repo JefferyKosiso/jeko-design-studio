@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import ContactHeroSection from "../components/contact-hero-section";
 import ContactForm from "../components/contact-form";
 import SiteFooter from "../components/site-footer";
-import ContactSocialIcons from "../assets/icons/contact-social-icons.svg";
 import LocationPin from "../assets/icons/location-pin.svg";
+import { SocialLinks } from "../components/ui/social-links";
 import { TypeHeading } from "../components/ui/type-heading";
 import { Reveal } from "../components/ui/reveal";
 
@@ -58,15 +58,11 @@ export default function ContactPage() {
                   <span className="text-paper/60">
                     For partnerships, general inquiries or something that
                     doesn’t quite fit the form,
-                  </span>
+                  </span>{" "}
                   reach us directly.
                 </p>
                 <div className="mt-10 flex flex-col gap-8 xl:flex-row xl:items-center xl:justify-between">
-                  <ContactSocialIcons
-                    role="img"
-                    aria-label="LinkedIn, Instagram, X, TikTok, Facebook, and WhatsApp"
-                    className="h-auto w-full max-w-[584px] text-mint xl:shrink-0"
-                  />
+                  <SocialLinks className="w-full max-w-[480px] xl:shrink-0" />
                   <a
                     href="mailto:cd.jeko.co@gmail.com"
                     className="break-all font-body text-lg font-light text-paper transition-colors hover:text-mint focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint sm:whitespace-nowrap md:text-2xl"
