@@ -178,11 +178,11 @@
   pointer-events: none;
 }
 .jk-grid {
-  --jk-line: rgb(70 72 160 / 0.22);
+  --jk-line: rgb(70 72 160 / 0.13);
   z-index: -1;
 }
 .bg-ink > .jk-grid {
-  --jk-line: rgb(190 200 255 / 0.26);
+  --jk-line: rgb(190 200 255 / 0.15);
 }
 /* Reaches past the banner so the blur has no soft edge. */
 .jk-grid span {
