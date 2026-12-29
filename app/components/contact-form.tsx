@@ -21,17 +21,10 @@ type ContactFormProps = {
 };
 
 type Channel = "whatsapp" | "email";
-type FormStatus =
-  "idle" | "sending" | "sent" | "whatsapp" | "invalid" | "failed";
 
 const studioEmail = "cd.jeko.co@gmail.com";
 /** 07069917630 in the international format WhatsApp links need. */
 const studioWhatsApp = "2347069917630";
-
-const channels: { value: Channel; label: string }[] = [
-  { value: "whatsapp", label: "WhatsApp" },
-  { value: "email", label: "Email" },
-];
 
 /** Ready-to-send WhatsApp and email links that carry the visitor's answers. */
 function inquiryLinks(form: HTMLFormElement) {
@@ -64,47 +57,28 @@ export default function ContactForm({
   includeName = true,
   includeNote = true,
 }: ContactFormProps) {
-  const [status, setStatus] = useState<FormStatus>("idle");
-  const [channel, setChannel] = useState<Channel>("whatsapp");
-  const [links, setLinks] = useState({ whatsapp: "", email: "" });
+  /** The app the message was handed to, with a link in case it didn't open. */
+  const [ready, setReady] = useState<{ channel: Channel; link: string }>();
 
-  async function sendInquiry(event: FormEvent<HTMLFormElement>) {
+  function sendInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status === "sending") return;
-    const form = event.currentTarget;
-    const ready = inquiryLinks(form);
-    setLinks(ready);
-
+    const submitter = (event.nativeEvent as SubmitEvent).submitter;
+    const channel: Channel =
+      submitter?.getAttribute("value") === "whatsapp" ? "whatsapp" : "email";
+    const link = inquiryLinks(event.currentTarget)[channel];
+    // Opened straight from the tap so browsers don't block it.
     if (channel === "whatsapp") {
-      // Opened straight from the tap so browsers don't block it.
-      window.open(ready.whatsapp, "_blank", "noopener,noreferrer");
-      setStatus("whatsapp");
-      return;
+      window.open(link, "_blank", "noopener,noreferrer");
+    } else {
+      window.location.href = link;
     }
-
-    setStatus("sending");
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
-      });
-      if (response.status === 400) {
-        setStatus("invalid");
-        return;
-      }
-      if (!response.ok) throw new Error(`Status ${response.status}`);
-      form.reset();
-      setStatus("sent");
-    } catch {
-      // Direct sending is down: hand the finished message to their email app.
-      setStatus("failed");
-      window.location.href = ready.email;
-    }
+    setReady({ channel, link });
   }
 
   const isLight = variant === "light";
   const fieldClassName = `h-[84px] w-full border-b ${isLight ? "border-ink/60 text-ink placeholder:text-ink/65" : "border-paper/60 text-paper placeholder:text-paper/65"} bg-transparent px-4 font-body text-base tracking-[-0.04em] focus:border-mint focus:outline-none focus-visible:ring-2 focus-visible:ring-mint/70`;
+  const buttonClassName =
+    "jk-btn min-h-12 rounded-sm px-6 font-action text-base focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint";
   const statusLinkClassName = "text-mint underline underline-offset-4";
   const selectOptionClassName = isLight
     ? "bg-paper text-ink"
@@ -137,7 +111,7 @@ export default function ContactForm({
         type="email"
         autoComplete="email"
         placeholder={isLight ? "Email:" : "Email address:"}
-        required={channel === "email"}
+        required
         className={fieldClassName}
       />
     </div>
@@ -222,57 +196,18 @@ export default function ContactForm({
       className="mx-auto flex w-full max-w-[672px] flex-col gap-1"
     >
       {fields}
-      <div aria-hidden="true" className="hidden">
-        <label htmlFor="contact-website">Leave this empty</label>
-        <input
-          id="contact-website"
-          name="website"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-        />
-      </div>
-      <fieldset className="mt-7 px-4">
-        <legend className="font-body text-base tracking-[-0.04em]">
-          How would you like to send it?
-        </legend>
-        <div className="mt-3 flex flex-wrap gap-3">
-          {channels.map(({ value, label }) => (
-            <label key={value} className="relative cursor-pointer">
-              <input
-                type="radio"
-                name="channel"
-                value={value}
-                checked={channel === value}
-                onChange={() => {
-                  setChannel(value);
-                  setStatus("idle");
-                }}
-                disabled={status === "sending"}
-                className="peer absolute inset-0 size-full cursor-pointer opacity-0"
-              />
-              <span
-                className={`flex min-h-12 min-w-[124px] items-center justify-center rounded-sm border px-5 font-action text-base tracking-[-0.04em] transition-colors duration-200 peer-checked:border-mint peer-checked:bg-mint peer-checked:text-paper peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-mint peer-[:not(:checked):hover]:border-amber peer-[:not(:checked):hover]:bg-amber peer-[:not(:checked):hover]:text-ink ${isLight ? "border-ink/40" : "border-paper/40"}`}
-              >
-                {label}
-              </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
       <p role="status" className="mt-5 px-4 font-body text-base leading-[1.4]">
-        {status === "sent" &&
-          "Thank you. Your message is on its way, and we’ll reply by email."}
-        {status === "invalid" &&
-          "Please check your email address and try again."}
-        {status === "whatsapp" && (
+        {ready && (
           <>
-            Your message is ready in WhatsApp. Tap send there to deliver it. If
-            WhatsApp didn’t open,{" "}
+            Your message is ready in{" "}
+            {ready.channel === "whatsapp" ? "WhatsApp" : "your email app"}.
+            Press send there to deliver it. If nothing opened,{" "}
             <a
-              href={links.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={ready.link}
+              {...(ready.channel === "whatsapp" && {
+                target: "_blank",
+                rel: "noopener noreferrer",
+              })}
               className={statusLinkClassName}
             >
               open it here
@@ -280,37 +215,23 @@ export default function ContactForm({
             .
           </>
         )}
-        {status === "failed" && (
-          <>
-            We couldn’t send this directly, so we’ve put your message in your
-            email app. Press send there to deliver it. If nothing opened,{" "}
-            <a href={links.email} className={statusLinkClassName}>
-              open the email
-            </a>{" "}
-            or{" "}
-            <a
-              href={links.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={statusLinkClassName}
-            >
-              send it on WhatsApp
-            </a>
-            .
-          </>
-        )}
       </p>
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        className="jk-btn mt-5 min-h-12 self-end rounded-sm bg-mint px-5 font-action text-base text-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint disabled:opacity-60"
-      >
-        {status === "sending"
-          ? "Sending..."
-          : channel === "whatsapp"
-            ? "Send on WhatsApp"
-            : "Send by email"}
-      </button>
+      <div className="mt-5 flex flex-wrap justify-end gap-3 max-sm:flex-col">
+        <button
+          type="submit"
+          value="email"
+          className={`${buttonClassName} bg-mint text-paper`}
+        >
+          Submit
+        </button>
+        <button
+          type="submit"
+          value="whatsapp"
+          className={`${buttonClassName} ${isLight ? "border border-ink/40 hover:border-amber" : "border border-paper/40 hover:border-amber"}`}
+        >
+          Send on WhatsApp
+        </button>
+      </div>
     </form>
   );
 }

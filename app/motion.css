@@ -170,31 +170,14 @@
   }
 }
 
-/* Banner grid: 80px squares, crisp at the top and left, softer further in. */
+/* Banner grid: thin 80px squares, clearer at the top and left. */
 .jk-grid {
-  --jk-line: rgb(70 72 160 / 0.32);
-  --jk-soft: rgb(16 31 117 / 0.045);
-  --jk-fade: 0.12;
-  background-image:
-    linear-gradient(
-      to right,
-      transparent,
-      var(--jk-soft) 6px 12px,
-      transparent 18px
-    ),
-    linear-gradient(
-      to bottom,
-      transparent,
-      var(--jk-soft) 6px 12px,
-      transparent 18px
-    );
-  background-size: 80px 80px;
-  background-position: 11px 11px;
+  --jk-line: rgb(70 72 160 / 0.22);
+  --jk-fade: 0.3;
 }
 .jk-grid-dark {
-  --jk-line: rgb(190 200 255 / 0.34);
-  --jk-soft: rgb(150 165 255 / 0.07);
-  --jk-fade: 0.45;
+  --jk-line: rgb(190 200 255 / 0.26);
+  --jk-fade: 0.55;
 }
 .jk-grid::before,
 .jk-grid::after {
