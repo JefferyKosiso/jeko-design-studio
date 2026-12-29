@@ -26,30 +26,36 @@ const studioEmail = "cd.jeko.co@gmail.com";
 /** 07069917630 in the international format WhatsApp links need. */
 const studioWhatsApp = "2347069917630";
 
-/** Emails the inquiry to the studio. Resolves only when FormSubmit accepted it. */
+/**
+ * Web3Forms key for the studio inbox. It is public by design: it can only send
+ * mail to the address it was created for.
+ */
+const web3FormsKey = "";
+
+/** Emails the inquiry to the studio. Resolves only when Web3Forms accepted it. */
 async function emailInquiry(form: HTMLFormElement) {
+  if (!web3FormsKey) throw new Error("No Web3Forms key yet");
   const data = new FormData(form);
   const read = (field: string) => String(data.get(field) ?? "").trim();
-  const response = await fetch(`https://formsubmit.co/ajax/${studioEmail}`, {
+  // Hidden field that only bots fill in. Answer as if it worked.
+  if (read("website")) return;
+  const response = await fetch("https://api.web3forms.com/submit", {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
+      access_key: web3FormsKey,
+      subject: `New website inquiry: ${read("company") || read("name") || read("email")}`,
+      from_name: "JEKO website",
       name: read("name") || "-",
       business: read("company") || "-",
       email: read("email"),
       industry: read("industry") || "-",
       message: read("note") || "No extra note.",
-      _subject: `New website inquiry: ${read("company") || read("name") || read("email")}`,
-      _template: "table",
-      _captcha: "false",
-      _honey: read("website"),
     }),
-    signal: AbortSignal.timeout(20_000),
+    signal: AbortSignal.timeout(12_000),
   });
-  // Errors also arrive with status 200, and `success` is a string.
-  const result: { success?: string | boolean; message?: string } =
-    await response.json();
-  if (!response.ok || String(result.success) !== "true")
+  const result: { success?: boolean; message?: string } = await response.json();
+  if (!response.ok || result.success !== true)
     throw new Error(result.message || `Status ${response.status}`);
 }
 
