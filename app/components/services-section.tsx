@@ -109,14 +109,14 @@ export default function ServicesSection() {
             <span className="text-ink-muted">want their brand to</span>
             <br className="hidden md:block" />
             <br className="md:hidden" />
-            <span className="inline-flex bg-[#02040F33] items-center justify-center whitespace-nowrap">
+            <span className="jk-mark inline-flex bg-[#02040F33] items-center justify-center whitespace-nowrap">
               <Image
                 src="/images/services-marker-left.svg"
                 alt=""
                 aria-hidden="true"
                 width={26}
                 height={106}
-                className="h-[1.1em] w-[0.27em] shrink-0 max-md:w-[0.22em]"
+                className="jk-mark-line h-[1.1em] w-[0.27em] shrink-0 max-md:w-[0.22em]"
               />
               <span className="relative inline-block font-medium text-ink after:absolute after:bottom-[-0.1em] after:left-0 after:right-[9px]">
                 perform better.
@@ -127,7 +127,7 @@ export default function ServicesSection() {
                 aria-hidden="true"
                 width={26}
                 height={109}
-                className="h-[1.1em] w-[0.27em] shrink-0 max-md:w-[0.22em]"
+                className="jk-mark-line h-[1.1em] w-[0.27em] shrink-0 max-md:w-[0.22em]"
               />
             </span>
           </TypeHeading>

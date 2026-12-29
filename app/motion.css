@@ -23,6 +23,24 @@
     opacity: 0;
   }
 }
+@keyframes jk-mark {
+  to {
+    background-color: #02040f33;
+  }
+}
+@keyframes jk-mark-line {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  99% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
 @keyframes jk-page {
   from {
     opacity: 0;
@@ -71,6 +89,23 @@
   }
   .jk-type[data-play="true"] .jk-c[data-last]::after {
     animation: jk-caret-end 0.8s linear calc(var(--i) * var(--jk-step)) 4;
+  }
+
+  /* Highlighted words: background and cursor lines wait for the typing to end. */
+  .jk-type .jk-mark {
+    background-color: transparent;
+  }
+  .jk-type .jk-mark-line {
+    opacity: 0;
+  }
+  .jk-type .jk-mark .jk-c[data-last]::after {
+    display: none;
+  }
+  .jk-type[data-play="true"] .jk-mark {
+    animation: jk-mark 0.35s ease-out var(--jk-end) forwards;
+  }
+  .jk-type[data-play="true"] .jk-mark-line {
+    animation: jk-mark-line 0.9s linear var(--jk-end) 5 forwards;
   }
 
   /* Lit one at a time by ReadingReveal. */

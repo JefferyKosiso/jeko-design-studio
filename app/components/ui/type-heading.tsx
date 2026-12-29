@@ -72,7 +72,12 @@ export function TypeHeading({
       aria-hidden={hidden}
       data-play={seen}
       className={`jk-type ${className}`}
-      style={{ "--jk-step": `${step}ms` } as CSSProperties}
+      style={
+        {
+          "--jk-step": `${step}ms`,
+          "--jk-end": `${total * step}ms`,
+        } as CSSProperties
+      }
     >
       <span aria-hidden="true">{split(children)}</span>
     </Tag>
