@@ -66,6 +66,11 @@
     animation: jk-caret-end 0.8s linear calc(var(--i) * var(--jk-step)) 4;
   }
 
+  /* Lit one at a time by ReadingReveal. */
+  .jk-word {
+    opacity: 0.2;
+  }
+
   .jk-reveal {
     --jk-lift: 28px;
     --jk-time: 0.8s;
@@ -76,8 +81,7 @@
     opacity: 1;
     transform: none;
     transition:
-      opacity var(--jk-time) cubic-bezier(0.22, 1, 0.36, 1)
-        var(--jk-delay, 0ms),
+      opacity var(--jk-time) cubic-bezier(0.22, 1, 0.36, 1) var(--jk-delay, 0ms),
       transform var(--jk-time) cubic-bezier(0.22, 1, 0.36, 1)
         var(--jk-delay, 0ms);
   }
