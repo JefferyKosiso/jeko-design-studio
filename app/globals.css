@@ -55,14 +55,3 @@
     }
   }
 }
-
-@layer components {
-  .contact-hero-grid {
-    background-color: #fdfffc;
-    background-image:
-      linear-gradient(to right, rgba(2, 4, 15, 0.08) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(2, 4, 15, 0.08) 1px, transparent 1px);
-    background-size: 80px 80px;
-    background-position: center top;
-  }
-}

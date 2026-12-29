@@ -6,7 +6,7 @@ export default function WorkHeroSection() {
   return (
     <section
       aria-label="Work and Services overview"
-      className="relative isolate mx-5 mt-5 flex min-h-[580px] scroll-mt-[110px] flex-col items-center justify-center overflow-hidden rounded-2xl bg-ink bg-[url('/images/hero-grid-background.svg')] bg-[position:center_12px] bg-[length:100%_auto] bg-no-repeat px-5 py-28 text-center text-paper max-md:mx-2 max-md:mt-2.5 max-md:min-h-[520px] max-md:rounded-xl max-md:bg-[length:auto_100%] max-md:pb-16 max-md:pt-28 md:min-h-[660px] md:py-36"
+      className="relative isolate mx-5 mt-5 flex min-h-[580px] scroll-mt-[110px] flex-col items-center justify-center overflow-hidden rounded-2xl jk-grid jk-grid-dark bg-ink px-5 py-28 text-center text-paper max-md:mx-2 max-md:mt-2.5 max-md:min-h-[520px] max-md:rounded-xl max-md:pb-16 max-md:pt-28 md:min-h-[660px] md:py-36"
     >
       <div className="mx-auto flex max-w-[1040px] flex-col items-center">
         <TypeHeading
@@ -42,7 +42,7 @@ export default function WorkHeroSection() {
 
           <a
             href="/contact"
-            className="group inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-sm bg-mint px-7 font-action text-base tracking-[-0.04em] text-paper shadow-sm transition-colors duration-300 hover:bg-mint/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint sm:w-auto md:min-h-[54px] md:text-lg"
+            className="jk-btn group inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-sm bg-mint px-7 font-action text-base tracking-[-0.04em] text-paper shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint sm:w-auto md:min-h-[54px] md:text-lg"
           >
             <span>Start a Project</span>
             <ArrowUpRight

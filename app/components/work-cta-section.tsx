@@ -40,7 +40,7 @@ export default function WorkCtaSection() {
 
         {/* Action Buttons: Full width stacked on mobile matching Figma design */}
         <div className="mt-8 flex w-full flex-col gap-3.5 sm:max-w-[420px] md:max-w-none md:flex-row md:justify-center md:gap-6">
-          <BookCall className="group inline-flex min-h-[56px] w-full items-center justify-center gap-2.5 rounded-lg bg-ink px-7 font-action text-base tracking-[-0.03em] text-paper shadow-sm transition-colors duration-300 hover:bg-ink/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint md:w-auto md:text-lg">
+          <BookCall className="jk-btn group inline-flex min-h-[56px] w-full items-center justify-center gap-2.5 rounded-lg bg-ink px-7 font-action text-base tracking-[-0.03em] text-paper shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint md:w-auto md:text-lg">
             <span>book a free call</span>
             <ArrowRightLight
               aria-hidden="true"
@@ -50,7 +50,7 @@ export default function WorkCtaSection() {
 
           <Link
             href="/contact"
-            className="group inline-flex min-h-[56px] w-full items-center justify-center gap-2.5 rounded-lg bg-mint px-7 font-action text-base tracking-[-0.03em] text-paper shadow-sm transition-colors duration-300 hover:bg-mint/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint md:w-auto md:text-lg"
+            className="jk-btn group inline-flex min-h-[56px] w-full items-center justify-center gap-2.5 rounded-lg bg-mint px-7 font-action text-base tracking-[-0.03em] text-paper shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint md:w-auto md:text-lg"
           >
             <span>Start a Project</span>
             <ArrowUpRight

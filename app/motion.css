@@ -29,6 +29,13 @@
     transform: translateY(14px);
   }
 }
+@keyframes jk-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+    filter: blur(8px);
+  }
+}
 @keyframes jk-spin {
   to {
     transform: rotate(1turn);
@@ -92,6 +99,9 @@
   .jk-page {
     animation: jk-page 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
+  .jk-rise {
+    animation: jk-rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s backwards;
+  }
   .jk-glide {
     transition:
       transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
@@ -109,4 +119,106 @@
 .jk-dialog::backdrop {
   background: rgb(2 4 15 / 0.72);
   backdrop-filter: blur(6px);
+}
+
+/* Buttons: a second brand colour sweeps up while the button lifts. */
+.jk-btn {
+  --jk-fill: #e59500;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s,
+    border-color 0.3s,
+    color 0.3s;
+}
+.jk-btn.bg-amber,
+.jk-btn.bg-ink,
+.jk-btn-round {
+  --jk-fill: #34a18c;
+}
+.jk-btn::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--jk-fill);
+  transform: translateY(101%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .jk-btn:not(:disabled):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px -10px var(--jk-fill);
+  }
+  .jk-btn:not(:disabled):hover::before {
+    transform: none;
+  }
+}
+.jk-btn:not(:disabled):active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .jk-btn,
+  .jk-btn::before {
+    transition: none;
+  }
+  .jk-btn:not(:disabled):hover,
+  .jk-btn:not(:disabled):active {
+    transform: none;
+  }
+}
+
+/* Banner grid: 80px squares, crisp at the top and left, softer further in. */
+.jk-grid {
+  --jk-line: rgb(70 72 160 / 0.32);
+  --jk-soft: rgb(16 31 117 / 0.045);
+  --jk-fade: 0.12;
+  background-image:
+    linear-gradient(
+      to right,
+      transparent,
+      var(--jk-soft) 6px 12px,
+      transparent 18px
+    ),
+    linear-gradient(
+      to bottom,
+      transparent,
+      var(--jk-soft) 6px 12px,
+      transparent 18px
+    );
+  background-size: 80px 80px;
+  background-position: 11px 11px;
+}
+.jk-grid-dark {
+  --jk-line: rgb(190 200 255 / 0.34);
+  --jk-soft: rgb(150 165 255 / 0.07);
+  --jk-fade: 0.45;
+}
+.jk-grid::before,
+.jk-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-size: 80px 80px;
+  background-position: 19px 19px;
+}
+.jk-grid::before {
+  background-image: linear-gradient(
+    to right,
+    var(--jk-line) 1px,
+    transparent 1px
+  );
+  mask-image: linear-gradient(to bottom, #000, rgb(0 0 0 / var(--jk-fade)) 75%);
+}
+.jk-grid::after {
+  background-image: linear-gradient(
+    to bottom,
+    var(--jk-line) 1px,
+    transparent 1px
+  );
+  mask-image: linear-gradient(to right, #000, rgb(0 0 0 / var(--jk-fade)) 75%);
 }

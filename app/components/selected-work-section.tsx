@@ -56,7 +56,7 @@ export default function SelectedWorkSection() {
                   className={`min-h-11 shrink-0 whitespace-nowrap rounded-sm px-4 font-body text-sm tracking-[-0.035em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint ${
                     selected
                       ? "bg-mint font-medium text-paper"
-                      : "text-ink hover:bg-mint/10"
+                      : "text-ink hover:bg-amber"
                   }`}
                 >
                   {category}

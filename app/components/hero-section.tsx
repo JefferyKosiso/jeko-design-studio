@@ -7,7 +7,7 @@ export default function HeroSection() {
     <section
       id="home"
       aria-label="JEKO Design Studio home"
-      className="relative isolate mx-5 mt-5 h-[984px] min-h-[760px] scroll-mt-[110px] overflow-hidden rounded-2xl bg-ink bg-[url('/images/hero-grid-background.svg')] bg-[position:center_12px] bg-[length:100%_auto] bg-no-repeat text-paper max-md:mx-2 max-md:mt-2.5 max-md:h-[680px] max-md:min-h-[680px] max-md:rounded-xl max-md:bg-[length:auto_100%]"
+      className="relative isolate mx-5 mt-5 h-[984px] min-h-[760px] scroll-mt-[110px] overflow-hidden rounded-2xl jk-grid jk-grid-dark bg-ink text-paper max-md:mx-2 max-md:mt-2.5 max-md:h-[680px] max-md:min-h-[680px] max-md:rounded-xl"
     >
       <div className="absolute left-1/2 top-[26.5%] w-[70.3%] max-w-[984px] -translate-x-1/2 animate-[fade-up_800ms_ease-out_both] max-md:top-[30%] max-md:w-[86%] motion-reduce:animate-none">
         <Image
@@ -28,16 +28,25 @@ export default function HeroSection() {
         <p className="font-display text-[40px] font-normal leading-none tracking-[-0.08em] text-paper/50 max-md:text-[clamp(18px,5vw,24px)] max-md:text-center">
           74&nbsp; Businesses Impacted (and counting)
         </p>
-        <TrendingUp aria-hidden="true" className="size-8 shrink-0 text-paper max-md:size-5" />
+        <TrendingUp
+          aria-hidden="true"
+          className="size-8 shrink-0 text-paper max-md:size-5"
+        />
       </div>
 
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-[24%] hidden h-px bg-mint/80 max-md:bottom-[20%] max-md:block" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-[24%] hidden h-px bg-mint/80 max-md:bottom-[20%] max-md:block"
+      />
       <div
         className="group/clients absolute inset-x-0 bottom-[29px] overflow-hidden max-md:bottom-[6%] max-md:left-1/2 max-md:w-[260%] max-md:-translate-x-1/2"
         role="img"
         aria-label="Client logos, including Olewa"
       >
-        <div className="flex w-[200%] animate-client-logo-marquee group-hover/clients:[animation-play-state:paused] motion-reduce:animate-none" aria-hidden="true">
+        <div
+          className="flex w-[200%] animate-client-logo-marquee group-hover/clients:[animation-play-state:paused] motion-reduce:animate-none"
+          aria-hidden="true"
+        >
           {[0, 1].map((copy) => (
             <div key={copy} className="w-1/2 shrink-0 px-[1.5%]">
               <Image

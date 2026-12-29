@@ -8,7 +8,7 @@ export default function ContactHeroSection() {
   return (
     <section
       aria-labelledby="contact-hero-title"
-      className="contact-hero-grid relative isolate mx-5 mt-5 overflow-hidden rounded-2xl px-5 text-ink md:px-0 max-md:mx-2 max-md:mt-2.5 max-md:rounded-xl"
+      className="jk-grid bg-paper relative isolate mx-5 mt-5 overflow-hidden rounded-2xl px-5 text-ink md:px-0 max-md:mx-2 max-md:mt-2.5 max-md:rounded-xl"
     >
       <div className="relative z-10 mx-auto grid min-h-[679px] max-w-[1200px] items-center gap-10 pt-[186px] pb-12 lg:grid-cols-[minmax(0,1fr)_minmax(390px,465px)] lg:gap-[76px] max-md:min-h-0 max-md:pt-32 max-md:pb-12">
         <div className="max-w-[660px]">
@@ -28,10 +28,13 @@ export default function ContactHeroSection() {
           </p>
           <Link
             href="#start-project"
-            className="mt-12 inline-flex min-h-[62px] items-center gap-2.5 rounded-sm bg-mint px-5 font-action text-xl tracking-[-0.04em] text-paper transition-colors duration-300 hover:bg-mint focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint"
+            className="jk-btn group mt-12 inline-flex min-h-[62px] items-center gap-2.5 rounded-sm bg-mint px-5 font-action text-xl tracking-[-0.04em] text-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint"
           >
             <span>Start a Project</span>
-            <ArrowUpRight aria-hidden="true" className="size-6 shrink-0" />
+            <ArrowUpRight
+              aria-hidden="true"
+              className="size-6 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
           </Link>
         </div>
 

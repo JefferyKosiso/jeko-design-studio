@@ -257,7 +257,7 @@ export default function TestimonialsSection() {
           type="button"
           aria-label="Previous client remark"
           onClick={() => moveByOneSlide(-1)}
-          className="inline-flex size-11 items-center justify-center rounded-full border border-ink/20 transition-colors hover:border-mint hover:bg-mint hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
+          className="jk-btn jk-btn-round inline-flex size-11 items-center justify-center rounded-full border border-ink/20 hover:border-mint hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
         >
           <ArrowRightDark aria-hidden="true" className="size-5 rotate-180" />
         </button>
@@ -265,7 +265,7 @@ export default function TestimonialsSection() {
           type="button"
           aria-label="Next client remark"
           onClick={() => moveByOneSlide(1)}
-          className="inline-flex size-11 items-center justify-center rounded-full border border-ink/20 transition-colors hover:border-mint hover:bg-mint hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
+          className="jk-btn jk-btn-round inline-flex size-11 items-center justify-center rounded-full border border-ink/20 hover:border-mint hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
         >
           <ArrowRightDark aria-hidden="true" className="size-5" />
         </button>

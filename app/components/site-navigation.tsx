@@ -62,7 +62,7 @@ export default function SiteNavigation() {
       : "/images/jeko-footer-logo.svg";
 
   // Requirement 3: The Book a call button on scroll should NOT change
-  const actionColor = "bg-amber text-paper hover:bg-amber/90";
+  const actionColor = "jk-btn bg-amber text-paper";
 
   useEffect(() => {
     const updateScrollState = () => {
@@ -173,14 +173,14 @@ export default function SiteNavigation() {
 
         {/* Desktop: Book a call CTA (amber, never changes on scroll) */}
         <BookCall
-          className={`col-start-3 row-start-1 hidden lg:inline-flex min-h-12 items-center justify-self-end rounded-sm px-5 py-0 font-action text-base tracking-[-0.04em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint ${actionColor}`}
+          className={`col-start-3 row-start-1 hidden lg:inline-flex min-h-12 items-center justify-self-end rounded-sm px-5 py-0 font-action text-base tracking-[-0.04em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint ${actionColor}`}
         >
           Book a call
         </BookCall>
 
         {/* Mobile: Book a call pill (col 2) */}
         <BookCall
-          className={`col-start-2 row-start-1 inline-flex lg:hidden min-h-10 items-center justify-center rounded-sm px-4 py-2 font-action text-sm font-medium tracking-[-0.03em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint ${actionColor}`}
+          className={`col-start-2 row-start-1 inline-flex lg:hidden min-h-10 items-center justify-center rounded-sm px-4 py-2 font-action text-sm font-medium tracking-[-0.03em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint ${actionColor}`}
         >
           Book a call
         </BookCall>
