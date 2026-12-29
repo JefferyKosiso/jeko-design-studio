@@ -30,11 +30,10 @@ const studioWhatsApp = "2347069917630";
  * Web3Forms key for the studio inbox. It is public by design: it can only send
  * mail to the address it was created for.
  */
-const web3FormsKey = "";
+const web3FormsKey = "709b1f33-e1e5-446e-8467-df59160e9f0e";
 
 /** Emails the inquiry to the studio. Resolves only when Web3Forms accepted it. */
 async function emailInquiry(form: HTMLFormElement) {
-  if (!web3FormsKey) throw new Error("No Web3Forms key yet");
   const data = new FormData(form);
   const read = (field: string) => String(data.get(field) ?? "").trim();
   // Hidden field that only bots fill in. Answer as if it worked.
