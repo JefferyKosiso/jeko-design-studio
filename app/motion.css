@@ -170,38 +170,28 @@
   }
 }
 
-/* Banner grid: thin 80px squares, clearer at the top and left. */
-.jk-grid {
-  --jk-line: rgb(70 72 160 / 0.22);
-  --jk-fade: 0.3;
-}
-.jk-grid-dark {
-  --jk-line: rgb(190 200 255 / 0.26);
-  --jk-fade: 0.55;
-}
-.jk-grid::before,
-.jk-grid::after {
-  content: "";
+/* Banner grid: thin 80px squares, drawn by HeaderGrid. */
+.jk-grid,
+.jk-grid span {
   position: absolute;
   inset: 0;
-  z-index: -1;
   pointer-events: none;
+}
+.jk-grid {
+  --jk-line: rgb(70 72 160 / 0.22);
+  z-index: -1;
+}
+.bg-ink > .jk-grid {
+  --jk-line: rgb(190 200 255 / 0.26);
+}
+/* Reaches past the banner so the blur has no soft edge. */
+.jk-grid span {
+  inset: -20px;
+  background-image: linear-gradient(
+    var(--jk-draw),
+    var(--jk-line) var(--jk-width),
+    transparent var(--jk-width)
+  );
   background-size: 80px 80px;
-  background-position: 19px 19px;
-}
-.jk-grid::before {
-  background-image: linear-gradient(
-    to right,
-    var(--jk-line) 1px,
-    transparent 1px
-  );
-  mask-image: linear-gradient(to bottom, #000, rgb(0 0 0 / var(--jk-fade)) 75%);
-}
-.jk-grid::after {
-  background-image: linear-gradient(
-    to bottom,
-    var(--jk-line) 1px,
-    transparent 1px
-  );
-  mask-image: linear-gradient(to right, #000, rgb(0 0 0 / var(--jk-fade)) 75%);
+  background-position: var(--jk-offset) var(--jk-offset);
 }

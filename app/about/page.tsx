@@ -7,6 +7,7 @@ import AboutTeamSection from "../components/about-team-section";
 import AboutValuesCarousel from "../components/about-values-carousel";
 import SiteFooter from "../components/site-footer";
 import { Reveal } from "../components/ui/reveal";
+import { HeaderGrid } from "../components/ui/header-grid";
 
 export const metadata: Metadata = {
   title: "About JEKO Design Studio",
@@ -20,8 +21,9 @@ export default function AboutPage() {
       <main>
         <section
           aria-labelledby="about-page-title"
-          className="relative isolate mx-5 mt-5 flex h-[377px] scroll-mt-[110px] items-center justify-center overflow-hidden rounded-2xl jk-grid jk-grid-dark bg-ink text-paper max-md:mx-2 max-md:mt-2.5 max-md:h-[400px] max-md:rounded-xl max-md:pt-12"
+          className="relative isolate mx-5 mt-5 flex h-[377px] scroll-mt-[110px] items-center justify-center overflow-hidden rounded-2xl bg-ink text-paper max-md:mx-2 max-md:mt-2.5 max-md:h-[400px] max-md:rounded-xl max-md:pt-12"
         >
+          <HeaderGrid />
           <h1
             id="about-page-title"
             className="jk-rise font-display text-[clamp(77.87px,6.67vw,96px)] leading-none tracking-[-0.08em]"

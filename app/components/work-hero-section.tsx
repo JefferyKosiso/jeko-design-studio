@@ -1,13 +1,15 @@
 import ArrowRightLight from "../assets/icons/arrow-right-light.svg";
 import ArrowUpRight from "../assets/icons/arrow-up-right.svg";
 import { TypeHeading } from "./ui/type-heading";
+import { HeaderGrid } from "./ui/header-grid";
 
 export default function WorkHeroSection() {
   return (
     <section
       aria-label="Work and Services overview"
-      className="relative isolate mx-5 mt-5 flex min-h-[580px] scroll-mt-[110px] flex-col items-center justify-center overflow-hidden rounded-2xl jk-grid jk-grid-dark bg-ink px-5 py-28 text-center text-paper max-md:mx-2 max-md:mt-2.5 max-md:min-h-[520px] max-md:rounded-xl max-md:pb-16 max-md:pt-28 md:min-h-[660px] md:py-36"
+      className="relative isolate mx-5 mt-5 flex min-h-[580px] scroll-mt-[110px] flex-col items-center justify-center overflow-hidden rounded-2xl bg-ink px-5 py-28 text-center text-paper max-md:mx-2 max-md:mt-2.5 max-md:min-h-[520px] max-md:rounded-xl max-md:pb-16 max-md:pt-28 md:min-h-[660px] md:py-36"
     >
+      <HeaderGrid />
       <div className="mx-auto flex max-w-[1040px] flex-col items-center">
         <TypeHeading
           as="h1"

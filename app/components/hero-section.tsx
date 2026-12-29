@@ -1,14 +1,16 @@
 import Image from "next/image";
 
 import TrendingUp from "../assets/icons/trending-up.svg";
+import { HeaderGrid } from "./ui/header-grid";
 
 export default function HeroSection() {
   return (
     <section
       id="home"
       aria-label="JEKO Design Studio home"
-      className="relative isolate mx-5 mt-5 h-[984px] min-h-[760px] scroll-mt-[110px] overflow-hidden rounded-2xl jk-grid jk-grid-dark bg-ink text-paper max-md:mx-2 max-md:mt-2.5 max-md:h-[680px] max-md:min-h-[680px] max-md:rounded-xl"
+      className="relative isolate mx-5 mt-5 h-[984px] min-h-[760px] scroll-mt-[110px] overflow-hidden rounded-2xl bg-ink text-paper max-md:mx-2 max-md:mt-2.5 max-md:h-[680px] max-md:min-h-[680px] max-md:rounded-xl"
     >
+      <HeaderGrid />
       <div className="absolute left-1/2 top-[26.5%] w-[70.3%] max-w-[984px] -translate-x-1/2 animate-[fade-up_800ms_ease-out_both] max-md:top-[30%] max-md:w-[86%] motion-reduce:animate-none">
         <Image
           src="/images/jeko-hero-logo.svg"
