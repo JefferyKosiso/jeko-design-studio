@@ -20,11 +20,38 @@ type ContactFormProps = {
   includeNote?: boolean;
 };
 
-type Channel = "whatsapp" | "email";
+type FormStatus = "idle" | "sending" | "sent" | "whatsapp" | "failed";
 
 const studioEmail = "cd.jeko.co@gmail.com";
 /** 07069917630 in the international format WhatsApp links need. */
 const studioWhatsApp = "2347069917630";
+
+/** Emails the inquiry to the studio. Resolves only when FormSubmit accepted it. */
+async function emailInquiry(form: HTMLFormElement) {
+  const data = new FormData(form);
+  const read = (field: string) => String(data.get(field) ?? "").trim();
+  const response = await fetch(`https://formsubmit.co/ajax/${studioEmail}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      name: read("name") || "-",
+      business: read("company") || "-",
+      email: read("email"),
+      industry: read("industry") || "-",
+      message: read("note") || "No extra note.",
+      _subject: `New website inquiry: ${read("company") || read("name") || read("email")}`,
+      _template: "table",
+      _captcha: "false",
+      _honey: read("website"),
+    }),
+    signal: AbortSignal.timeout(20_000),
+  });
+  // Errors also arrive with status 200, and `success` is a string.
+  const result: { success?: string | boolean; message?: string } =
+    await response.json();
+  if (!response.ok || String(result.success) !== "true")
+    throw new Error(result.message || `Status ${response.status}`);
+}
 
 /** Ready-to-send WhatsApp and email links that carry the visitor's answers. */
 function inquiryLinks(form: HTMLFormElement) {
@@ -57,28 +84,39 @@ export default function ContactForm({
   includeName = true,
   includeNote = true,
 }: ContactFormProps) {
-  /** The app the message was handed to, with a link in case it didn't open. */
-  const [ready, setReady] = useState<{ channel: Channel; link: string }>();
+  const [status, setStatus] = useState<FormStatus>("idle");
+  const [links, setLinks] = useState({ whatsapp: "", email: "" });
 
-  function sendInquiry(event: FormEvent<HTMLFormElement>) {
+  async function sendInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (status === "sending") return;
+    const form = event.currentTarget;
     const submitter = (event.nativeEvent as SubmitEvent).submitter;
-    const channel: Channel =
-      submitter?.getAttribute("value") === "whatsapp" ? "whatsapp" : "email";
-    const link = inquiryLinks(event.currentTarget)[channel];
-    // Opened straight from the tap so browsers don't block it.
-    if (channel === "whatsapp") {
-      window.open(link, "_blank", "noopener,noreferrer");
-    } else {
-      window.location.href = link;
+    const ready = inquiryLinks(form);
+    setLinks(ready);
+
+    if (submitter?.getAttribute("value") === "whatsapp") {
+      // Opened straight from the tap so browsers don't block it.
+      window.open(ready.whatsapp, "_blank", "noopener,noreferrer");
+      setStatus("whatsapp");
+      return;
     }
-    setReady({ channel, link });
+
+    setStatus("sending");
+    try {
+      await emailInquiry(form);
+      form.reset();
+      setStatus("sent");
+    } catch (error) {
+      console.warn("Contact form:", error);
+      setStatus("failed");
+    }
   }
 
   const isLight = variant === "light";
   const fieldClassName = `h-[84px] w-full border-b ${isLight ? "border-ink/60 text-ink placeholder:text-ink/65" : "border-paper/60 text-paper placeholder:text-paper/65"} bg-transparent px-4 font-body text-base tracking-[-0.04em] focus:border-mint focus:outline-none focus-visible:ring-2 focus-visible:ring-mint/70`;
   const buttonClassName =
-    "jk-btn min-h-12 rounded-sm px-6 font-action text-base focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint";
+    "jk-btn min-h-12 rounded-sm px-6 font-action text-base focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint disabled:opacity-60";
   const statusLinkClassName = "text-mint underline underline-offset-4";
   const selectOptionClassName = isLight
     ? "bg-paper text-ink"
@@ -196,21 +234,39 @@ export default function ContactForm({
       className="mx-auto flex w-full max-w-[672px] flex-col gap-1"
     >
       {fields}
+      <div aria-hidden="true" className="hidden">
+        <label htmlFor="contact-website">Leave this empty</label>
+        <input
+          id="contact-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
       <p role="status" className="mt-5 px-4 font-body text-base leading-[1.4]">
-        {ready && (
+        {status === "sent" &&
+          "Thank you. Your message has been sent, and we’ll reply by email."}
+        {status === "whatsapp" && (
           <>
-            Your message is ready in{" "}
-            {ready.channel === "whatsapp" ? "WhatsApp" : "your email app"}.
-            Press send there to deliver it. If nothing opened,{" "}
+            Your message is ready in WhatsApp. Press send there to deliver it.
+            If nothing opened,{" "}
             <a
-              href={ready.link}
-              {...(ready.channel === "whatsapp" && {
-                target: "_blank",
-                rel: "noopener noreferrer",
-              })}
+              href={links.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
               className={statusLinkClassName}
             >
               open it here
+            </a>
+            .
+          </>
+        )}
+        {status === "failed" && (
+          <>
+            Your message didn’t send. Please try again, or{" "}
+            <a href={links.email} className={statusLinkClassName}>
+              send it from your email app
             </a>
             .
           </>
@@ -220,9 +276,10 @@ export default function ContactForm({
         <button
           type="submit"
           value="email"
+          disabled={status === "sending"}
           className={`${buttonClassName} bg-mint text-paper`}
         >
-          Submit
+          {status === "sending" ? "Sending..." : "Submit"}
         </button>
         <button
           type="submit"
