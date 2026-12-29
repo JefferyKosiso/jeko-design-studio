@@ -72,7 +72,6 @@ export type Project = {
   imageAlt: string;
   categoryLabel?: string;
   summary?: string;
-  featuredInAnimation?: boolean;
 };
 
 export const projects: Project[] = [
@@ -84,7 +83,6 @@ export const projects: Project[] = [
       "CedarRise branding case study: outdoor billboard with a botanical identity.",
     categoryLabel: "NGO Branding",
     summary: "A commitment to growth and progress",
-    featuredInAnimation: true,
   },
   {
     title: "SBT Apartments",
@@ -94,7 +92,6 @@ export const projects: Project[] = [
       "SBT Apartments hospitality brand case study shown over a warm, modern apartment interior.",
     categoryLabel: "Hospitality Branding",
     summary: "Where luxury and comfort co-exists",
-    featuredInAnimation: true,
   },
   {
     title: "Kacxs Energy",
@@ -104,7 +101,6 @@ export const projects: Project[] = [
       "Yellow Kacxs Energy commercial truck with solar panel installation in an autumn landscape.",
     categoryLabel: "Energy company Branding",
     summary: "Sustainable power servicing & product",
-    featuredInAnimation: true,
   },
   {
     title: "Lazy Yute",
@@ -114,7 +110,6 @@ export const projects: Project[] = [
       "Lazy Yute luxury streetwear brand apparel mockup showing a model in a branded white tee.",
     categoryLabel: "Streetwear Branding",
     summary: "Luxury street-wear brand",
-    featuredInAnimation: true,
   },
   {
     title: "Phoebe Beauty",
@@ -126,7 +121,6 @@ export const projects: Project[] = [
     categoryLabel: "UGC for audience building",
     summary:
       "created retentive contents in beauty niche targeting woman, using UGC.",
-    featuredInAnimation: true,
   },
 ];
 
