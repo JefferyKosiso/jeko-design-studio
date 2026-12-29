@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-import TypewriterReveal from "./ui/typewriter-reveal";
-
 const statementWords = ["Matter", "Clear", "Work"] as const;
 type StatementWord = (typeof statementWords)[number];
 const wordIntervalMs = 2000;
@@ -72,15 +70,12 @@ export default function AboutStatement() {
         <h3 className="mt-5 font-display text-[clamp(28px,3.34vw,48px)] leading-none tracking-[-0.08em]">
           It is Communication with Purpose
         </h3>
-        <TypewriterReveal
-          className="mt-10 max-w-[520px] font-body text-base font-light leading-[1.37] tracking-[-0.02em] md:text-xl"
-          intervalMs={25}
-          segments={[
-            {
-              text: "Every piece of work we create should solve a problem, strengthen a brand or inspire meaningful action. We judge our success not only by how the work looks, but by the value it creates for the people and businesses we work with.",
-            },
-          ]}
-        />
+        <p className="mt-10 max-w-[520px] font-body text-base font-light leading-[1.37] tracking-[-0.02em] md:text-xl">
+          Every piece of work we create should solve a problem, strengthen a
+          brand or inspire meaningful action. We judge our success not only by
+          how the work looks, but by the value it creates for the people and
+          businesses we work with.
+        </p>
       </div>
     </section>
   );
